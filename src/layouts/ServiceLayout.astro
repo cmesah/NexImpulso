@@ -5,9 +5,12 @@ import BaseLayout from './BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import Button from '../components/Button.astro';
 import Modernization from '../components/sections/Modernization.astro';
+import CloudIllustration from '../components/sections/CloudIllustration.astro';
+import { cloudTopics } from '../content/procesos';
 import FAQ from '../components/FAQ.astro';
 const { service } = Astro.props as { service: CollectionEntry<'servicios'> };
 const { data } = service;
+const cloud = service.id === 'cloud-computing';
 const all = (await getCollection('servicios')).sort((a, b) => a.data.step.localeCompare(b.data.step));
 const next = all[all.findIndex(item => item.id === service.id) + 1];
 const fallbackLogos: Record<string, { path: string }> = { PostgreSQL: siPostgresql, Python: siPython, Terraform: siTerraform };
@@ -19,29 +22,63 @@ function logoFor(brand: string) {
 {service.id === 'modernizacion-procesos-sistemas' ? <Modernization {data} {next} /> :
 <BaseLayout title={data.title} description={data.description}>
   <section class="page-hero"><div class="shell">
-    <p class="eyebrow"><span></span>{data.phase} · {data.name}</p>
-    <h1>{data.hero}</h1><p class="lead">{data.intro}</p>
-    <Button href="#consulta" arrow>{data.cta}</Button>
+    {cloud && <nav class="cloud-breadcrumb" aria-label="Ruta de navegación">
+      <ol><li><a href="/">Inicio</a></li><li><a href="/#servicios">Servicios</a></li><li aria-current="page">{data.name}</li></ol>
+    </nav>}
+    <div class:list={[cloud && 'cloud-hero']}>
+      <div>
+        <p class="eyebrow"><span></span>{data.phase} · {data.name}</p>
+        <h1>{data.hero}</h1><p class="lead">{data.intro}</p>
+        <Button href="#consulta" arrow>{data.cta}</Button>
+      </div>
+      {cloud && <CloudIllustration kind="overview" />}
+    </div>
   </div></section>
   <section class="section white-section"><div class="shell"><h2>¿Te pasa esto?</h2>
     <ul class="grid-three symptom-list">{data.symptoms.map((text: string) => <li class="problem-card"><Icon name={data.icon} /><p>{text}</p></li>)}</ul>
   </div></section>
   <section class="section"><div class="shell"><h2>Qué hacemos</h2><div class="grid-three">
-    {data.work.map(([title, text]: [string, string]) => <article class="problem-card"><h3>{title}</h3><p>{text}</p></article>)}
+    {data.work.map(([title, text], index) => <article class="problem-card">
+      {cloud && <CloudIllustration kind={index === 0 ? 'migration' : index === 1 ? 'costs' : 'recovery'} />}
+      <h3>{title}</h3><p>{text}</p>
+    </article>)}
   </div></div></section>
   <section class="section white-section"><div class="shell faq-grid"><div><h2>Casos de uso</h2><ul class="check-list">{data.uses.map((use: string) => <li><Icon name="check" />{use}</li>)}</ul></div>
     <div><h2>Resultados que medimos</h2><ul class="check-list">{data.results.map((result: string) => <li><Icon name="check" />{result}</li>)}</ul></div>
   </div></section>
-  <section class="section"><div class="shell"><h2>Tecnologías</h2><ul class="tags">
+  <section class="section"><div class="shell"><h2>Tecnologías</h2><ul class:list={[cloud ? 'cloud-tech' : 'tags']}>
     {data.tech.map((brand: string) => <li>{logoFor(brand) ? <img width="22" height="22" loading="lazy" src={logoFor(brand)} alt={'Logotipo de ' + brand} />
       : fallbackLogos[brand] && <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d={fallbackLogos[brand].path} /></svg>}{brand}</li>)}
   </ul></div></section>
-  <section class="section white-section"><div class="shell faq-grid"><h2>Preguntas frecuentes</h2><FAQ items={data.faq} /></div></section>
+  <section class="section white-section"><div class="shell faq-grid"><h2>Preguntas frecuentes</h2><FAQ items={data.faq} buttonAccordion={cloud} /></div></section>
   <section class="section dark-section" id="consulta"><div class="shell">
     <h2>{data.cta}</h2><p class="lead">Dedicamos 30 minutos a entender tu situación y valorar contigo un primer paso.</p>
-    <div class="actions"><Button href="/contacto" arrow>Solicitar diagnóstico gratuito</Button>
+    {cloud && <form class="cloud-diagnosis" action="/contacto/" method="get">
+      <label for="cloud-topic">¿Qué quieres mejorar?</label>
+      <div class="actions">
+        <select id="cloud-topic" name="infraestructura" required>
+          <option value="">Selecciona una opción</option>
+          {cloudTopics.map(([value, label]) => <option value={value}>{label}</option>)}
+        </select>
+        <Button type="submit" arrow>Solicitar diagnóstico gratuito</Button>
+      </div>
+    </form>}
+    <div class="actions">{!cloud && <Button href="/contacto" arrow>Solicitar diagnóstico gratuito</Button>}
       {next ? <Button variant="text" href={'/servicios/' + next.id} arrow>Siguiente paso · {next.data.name}</Button>
       : <Button variant="text" href="/#servicios" arrow>Ver todos los servicios</Button>}
     </div>
   </div></section>
 </BaseLayout>}
+
+<style>
+  .cloud-breadcrumb { margin-bottom: clamp(1.25rem, 3vw, 2.5rem); font-size: .9rem; }
+  .cloud-breadcrumb ol { display: flex; flex-wrap: wrap; gap: .55rem; }
+  .cloud-breadcrumb li + li::before { content: '›' / ''; margin-inline-end: .55rem; }
+  .cloud-hero { display: grid; align-items: center; gap: clamp(1.4rem, 4vw, 4rem); }
+  .cloud-tech { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .8rem; margin-top: 1.4rem; }
+  .cloud-tech li { display: flex; gap: .6rem; align-items: center; background: white; border: 1px solid var(--color-line); border-radius: .75rem; padding: 1rem; font-family: var(--font-mono); }
+  .cloud-diagnosis label { display: block; font-weight: 650; }
+  .cloud-diagnosis .actions { margin-top: .55rem; }
+  .cloud-diagnosis select { min-height: 44px; max-width: 100%; padding: .55rem; border-radius: .65rem; background: white; color: var(--color-ink); }
+  @media (min-width: 850px) { .cloud-hero { grid-template-columns: 1.05fr .95fr; } }
+</style>
