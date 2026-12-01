@@ -14,7 +14,7 @@ import Icon from './Icon.astro';
     </button>
     <nav id="principal" class="site-nav" aria-label="Principal">
       {site.menu.map(([label, href]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}
-      <Button href="/contacto">Diagnóstico gratuito</Button>
+      <Button href="/contacto/">Diagnóstico gratuito</Button>
     </nav>
   </div>
 </header>

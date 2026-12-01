@@ -6,7 +6,6 @@ import Icon from '../components/Icon.astro';
 import Button from '../components/Button.astro';
 import Modernization from '../components/sections/Modernization.astro';
 import CloudIllustration from '../components/sections/CloudIllustration.astro';
-import site from '../content/sitio.json';
 import FAQ from '../components/FAQ.astro';
 const { service } = Astro.props as { service: CollectionEntry<'servicios'> };
 const { data } = service;
@@ -53,7 +52,7 @@ function logoFor(brand: string) {
   <section class="section white-section"><div class="shell faq-grid"><h2>Preguntas frecuentes</h2><FAQ items={data.faq} buttonAccordion={cloud} /></div></section>
   <section class="section dark-section" id="consulta"><div class="shell">
     <h2>{data.cta}</h2><p class="lead">Dedicamos 30 minutos a entender tu situación y valorar contigo un primer paso.</p>
-    <div class="actions"><Button href={cloud && site.email ? `mailto:${site.email}?subject=${encodeURIComponent('Solicitud de diagnóstico gratuito · Cloud Computing')}` : '/contacto'} arrow>Solicitar diagnóstico gratuito</Button>
+    <div class="actions"><Button href="/contacto/" arrow>Solicitar diagnóstico gratuito</Button>
       {next ? <Button variant="text" href={'/servicios/' + next.id} arrow>Siguiente paso · {next.data.name}</Button>
       : <Button variant="text" href="/#servicios" arrow>Ver todos los servicios</Button>}
     </div>

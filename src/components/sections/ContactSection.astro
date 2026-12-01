@@ -13,7 +13,7 @@ const Heading = page ? 'h1' : 'h2';
       <span class="icon-box"><Icon name="calendar" /></span>
       <Heading>{copy.hero}</Heading>
       <p class="lead">{copy.intro}</p>
-      {!page && <Button href="#solicitud-diagnostico" arrow>Solicita tu diagnóstico gratuito</Button>}
+      {!page && <Button href="/contacto/" arrow>Solicita tu diagnóstico gratuito</Button>}
       {page && <ul class="check-list">
         <li><a href={'mailto:' + site.email}>{site.email}</a></li>
         <li><a href={'tel:' + site.telefono.replace(/\s/g, '')}>{site.telefono}</a></li>

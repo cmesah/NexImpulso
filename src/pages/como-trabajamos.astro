@@ -9,5 +9,5 @@ const { data } = entry;
 ---
 <BaseLayout title={data.title} description={data.description}>
   <section class="page-hero"><div class="shell"><h1>{data.hero}</h1><p class="lead">{data.intro}</p></div></section>
-  <section class="section white-section"><div class="shell"><WorkSteps steps={data.steps ?? []} /><div class="prose"><Content /><Button href="/contacto" arrow>Solicitar diagnóstico gratuito</Button></div></div></section>
+  <section class="section white-section"><div class="shell"><WorkSteps steps={data.steps ?? []} /><div class="prose"><Content /><Button href="/contacto/" arrow>Solicitar diagnóstico gratuito</Button></div></div></section>
 </BaseLayout>
