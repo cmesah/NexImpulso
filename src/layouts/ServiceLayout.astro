@@ -4,6 +4,7 @@ import { siPostgresql, siPython, siTerraform } from 'simple-icons';
 import BaseLayout from './BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import Button from '../components/Button.astro';
+import Modernization from '../components/sections/Modernization.astro';
 import FAQ from '../components/FAQ.astro';
 const { service } = Astro.props as { service: CollectionEntry<'servicios'> };
 const { data } = service;
@@ -15,6 +16,7 @@ function logoFor(brand: string) {
   return logos['../assets/logos/' + brand.toLowerCase().replaceAll(' ', '-') + '.svg'];
 }
 ---
+{service.id === 'modernizacion-procesos-sistemas' ? <Modernization {data} {next} /> :
 <BaseLayout title={data.title} description={data.description}>
   <section class="page-hero"><div class="shell">
     <p class="eyebrow"><span></span>{data.phase} · {data.name}</p>
@@ -42,4 +44,4 @@ function logoFor(brand: string) {
       : <Button variant="text" href="/#servicios" arrow>Ver todos los servicios</Button>}
     </div>
   </div></section>
-</BaseLayout>
+</BaseLayout>}

@@ -29,7 +29,6 @@ La vista local permite revisar el HTML del formulario. Netlify gestiona y confir
 | Las tres páginas de servicio y sus resúmenes en la portada | `src/content/servicios/*.json` |
 | Método y presentación | `src/content/como-trabajamos.md`, `src/content/quienes-somos.md` |
 | Caso y resultado | `src/content/casos/proceso-credito.md` |
-| Test, preguntas, recomendaciones y consentimiento opcional | `src/content/test-madurez.json` |
 | Formulario y confirmación | `src/content/contacto.json` |
 | Artículos y SEO del blog | `src/content/blog/`, `src/content/blog.json` |
 | Aviso legal, privacidad y cookies | `src/content/legal/` |
@@ -59,8 +58,6 @@ Calendly y WhatsApp son enlaces directos que solo aparecen si tienen un valor co
 
 [Guía de cookies de la AEPD](https://www.aepd.es/es/documento/guia-cookies.pdf) · [Instalación de Plausible](https://plausible.io/docs/script-update-guide)
 
-## Test de madurez
-
-`/test-madurez` calcula en el navegador las notas de procesos, infraestructura, datos e IA, con el mismo peso para cada área. Las recomendaciones se muestran sin identificación. Para habilitar el formulario opcional e independiente `test-madurez`, completa y aprueba la finalidad, el resumen informativo y el consentimiento, configura `email.privacySummary` y `email.consent` y activa `email.enabled` en `src/content/test-madurez.json`. Verifica la detección de dicho formulario antes de ofrecerlo en producción.
+## Casos de modernización
 
 Los enlaces de navegación omiten «Casos» mientras haya marcadores de resultado o atribución. La URL `/casos` sigue disponible.

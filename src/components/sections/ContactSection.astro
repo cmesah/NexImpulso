@@ -14,10 +14,15 @@ const Heading = page ? 'h1' : 'h2';
       <Heading>{copy.hero}</Heading>
       <p class="lead">{copy.intro}</p>
       {!page && <Button href="#solicitud-diagnostico" arrow>Solicita tu diagnóstico gratuito</Button>}
+      {page && <ul class="check-list">
+        <li><a href={'mailto:' + site.email}>{site.email}</a></li>
+        <li><a href={'tel:' + site.telefono.replace(/\s/g, '')}>{site.telefono}</a></li>
+        <li><a href={site.linkedin}>Nexo Impulso en LinkedIn</a></li>
+      </ul>}
       {site.calendly && <Button href={site.calendly} variant="outline" arrow>{copy.book}</Button>}
     </div>
     <div id={page ? undefined : "solicitud-diagnostico"}>
-      <ContactForm name={page ? 'diagnostico-contacto' : 'diagnostico-inicio'} />
+      <ContactForm showProcess={page} name={page ? 'diagnostico-contacto' : 'diagnostico-inicio'} />
     </div>
   </div>
 </section>

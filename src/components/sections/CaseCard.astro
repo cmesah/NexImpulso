@@ -5,10 +5,10 @@ const { data } = Astro.props;
   <div>
     <h3>{data.title}</h3>
     <p>{data.description}</p>
-    <blockquote>
+    {data.quote && data.attribution && <blockquote>
       <p>{data.quote}</p>
       <footer>{data.attribution}</footer>
-    </blockquote>
+    </blockquote>}
   </div>
   <div class="case-metric"><strong>{data.metric}</strong><span>{data.metricLabel}</span></div>
 </article>

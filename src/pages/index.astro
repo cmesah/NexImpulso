@@ -12,8 +12,7 @@ import site from '../content/sitio.json';
 const [services, work, about] = await Promise.all([
   getCollection('servicios'), getEntry('paginas', 'como-trabajamos'), getEntry('paginas', 'quienes-somos'),
 ]);
-const order = ['03', '01', '02'];
-services.sort((a, b) => order.indexOf(a.data.step) - order.indexOf(b.data.step));
+services.sort((a, b) => a.data.step.localeCompare(b.data.step));
 ---
 <BaseLayout title={copy.title} description={copy.description}>
   <section class="hero brand-hero grid-surface">
@@ -24,7 +23,6 @@ services.sort((a, b) => order.indexOf(a.data.step) - order.indexOf(b.data.step))
         <p class="lead">{copy.subtitulo}</p>
         <div class="actions">
           <Button href="#diagnostico" arrow>{copy.cta}</Button>
-          <Button href="/test-madurez" variant="outline">Haz el test de madurez</Button>
         </div>
       </div>
       <TransformationConsole />
@@ -35,14 +33,6 @@ services.sort((a, b) => order.indexOf(a.data.step) - order.indexOf(b.data.step))
     </div>
   </section>
 
-  <section class="white-section figures-band" aria-label="Experiencia en cifras">
-    <ul class="shell figures-grid">
-      {copy.cifras.map(([value, label, count]) => <li><strong>
-        {typeof count === 'number' ? <><span class="sr-only">{value}</span><span aria-hidden="true" data-count={count} data-prefix={String(value).startsWith('+') ? '+' : ''}>{value}</span></> : value}
-      </strong><span>{label}</span></li>)}
-    </ul>
-  </section>
-
   <section class="section" id="servicios">
     <div class="shell" data-reveal>
       <p class="section-tag">// servicios</p>
@@ -50,10 +40,6 @@ services.sort((a, b) => order.indexOf(a.data.step) - order.indexOf(b.data.step))
       <p class="lead">{copy.serviciosIntro}</p>
       <div class="bento">
         {services.map(service => <ServiceCard service={service} />)}
-        <article class="bento-test">
-          <div><h3>¿Qué tan preparada está tu empresa para la nube y la IA?</h3><p>Responde 10 preguntas y recibe tres recomendaciones para avanzar.</p></div>
-          <Button href="/test-madurez" arrow>Empezar el test</Button>
-        </article>
       </div>
     </div>
   </section>
@@ -98,17 +84,8 @@ services.sort((a, b) => order.indexOf(a.data.step) - order.indexOf(b.data.step))
         if (!isIntersecting) continue;
         observer.unobserve(target);
         target.classList.add('revealed');
-        if (!(target instanceof HTMLElement) || !target.dataset.count) continue;
-        const total = Number(target.dataset.count);
-        const start = performance.now();
-        const update = (now: number) => {
-          const progress = Math.min((now - start) / 650, 1);
-          target.textContent = (target.dataset.prefix ?? '') + Math.round(progress * total);
-          if (progress < 1) requestAnimationFrame(update);
-        };
-        requestAnimationFrame(update);
       }
     }, { threshold: 0.1 });
-    document.querySelectorAll('[data-reveal], [data-count]').forEach(item => observer.observe(item));
+    document.querySelectorAll('[data-reveal]').forEach(item => observer.observe(item));
   }
 </script>

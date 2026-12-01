@@ -25,7 +25,7 @@ export const collections = {
   casos: defineCollection({
     loader: glob({ pattern: '*.md', base: './src/content/casos' }),
     schema: seo.extend({
-      metric: z.string(), metricLabel: z.string(), quote: z.string(), attribution: z.string(),
+      metric: z.string(), metricLabel: z.string(), quote: z.string().optional(), attribution: z.string().optional(),
     }),
   }),
   blog: defineCollection({ loader: glob({ pattern: '*.md', base: './src/content/blog' }), schema: seo }),

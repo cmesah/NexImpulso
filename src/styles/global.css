@@ -121,7 +121,7 @@ summary::-webkit-details-marker { display: none; }
 .contact-form { @apply grid gap-4 border border-line bg-white; padding: clamp(1rem, 3vw, 1.8rem); border-radius: 20px; }
 .contact-form label { display: grid; gap: .4rem; font-weight: 600; font-size: .92rem; }
 .form-row { display: grid; gap: 1rem; }
-.contact-form input:not([type="checkbox"]), .contact-form textarea { width: 100%; border: 1px solid #a5aebd; padding: .65rem .75rem; border-radius: 10px; font-weight: 400; background: white; }
+.contact-form input:not([type="checkbox"]), .contact-form textarea, .contact-form select { width: 100%; border: 1px solid #a5aebd; padding: .65rem .75rem; border-radius: 10px; font-weight: 400; background: white; }
 .contact-form input[type="checkbox"] { accent-color: var(--color-accent); width: 1.15rem; height: 1.15rem; margin-top: .1rem; flex: none; }
 .contact-form .check-row label { display: flex; align-items: flex-start; gap: .55rem; }
 .check-row a { display: inline-block; margin: .35rem 0 0 1.7rem; }
@@ -199,17 +199,10 @@ summary::-webkit-details-marker { display: none; }
 .console-step:nth-child(2) { --node-delay: .45s; }
 .console-step:nth-child(3) { --node-delay: .95s; border-color: var(--color-turquoise); }
 .console-step h2 { font-size: 1rem; letter-spacing: -.015em; text-wrap: wrap; margin: .18rem 0; }
-.console-step p, .console-output { color: var(--color-on-dark); font: .72rem/1.5 var(--font-mono); overflow-wrap: anywhere; }
-.console-step .console-label, .console-status, .console-output p { color: var(--color-turquoise); }
+.console-step p { color: var(--color-on-dark); font: .72rem/1.5 var(--font-mono); overflow-wrap: anywhere; }
+.console-step .console-label, .console-status { color: var(--color-turquoise); }
 .console-status { border: 1px solid currentColor; padding: .16rem .38rem; border-radius: 5px; font: .67rem var(--font-mono); }
 .console-step:first-child .console-status { color: #ffdb8a; }
-.console-output { background: var(--color-ink); padding: .65rem; border: 1px solid var(--color-console-border); border-radius: 8px; }
-.console-output code { display: block; color: white; }
-.console-output span { display: block; margin-bottom: .24rem; }
-.figures-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.2rem; padding-block: 1.65rem; }
-.figures-grid li { display: grid; align-content: start; }
-.figures-grid strong { font: 700 clamp(1.8rem, 4vw, 2.65rem)/1.15 var(--font-display); }
-.figures-grid li > span { font-size: .86rem; color: var(--color-muted); }
 .section-tag { color: var(--color-accent); font-size: .83rem; margin-bottom: .65rem; }
 .bento { display: grid; gap: 1rem; }
 .bento > *, .sector-card { border: 1px solid var(--color-line); border-radius: 18px; padding: clamp(1.1rem, 2.5vw, 1.8rem); }
@@ -223,11 +216,6 @@ summary::-webkit-details-marker { display: none; }
 .bento .featured :is(.service-top,.btn-text) { color: var(--color-turquoise); }
 .bento .featured .check-list { display: flex; flex-wrap: wrap; }
 .bento .featured .check-list li { border: 1px solid var(--color-console-border); border-radius: 6px; padding: .2rem .48rem; font: .75rem/1.5 var(--font-mono); }
-.bento-test { background: var(--color-mint); display: flex; flex-wrap: wrap; align-content: center; align-items: center; justify-content: space-between; gap: 1rem; }
-.bento-test > div { flex: 1 1 16rem; }
-.bento-test p, .sector-card p { color: var(--color-muted); margin-top: .45rem; }
-.bento-test .btn { background: var(--color-ink); color: white; }
-.bento-test .btn:hover { background: var(--color-accent-hover); }
 .step-number { font-family: var(--font-mono); }
 .team-photo { width: 100%; aspect-ratio: 6 / 5; object-fit: cover; border-radius: 18px; }
 .home-mission { background: var(--color-ink); color: white; }
@@ -240,8 +228,6 @@ summary::-webkit-details-marker { display: none; }
 :is(.featured,.contact-panel > :first-child) :focus-visible { outline-color: var(--color-turquoise); }
 @media (min-width: 760px) {
   .bento { grid-template-columns: repeat(3, minmax(0,1fr)); }
-  .bento .featured, .bento-test { grid-column: span 2; }
-  .figures-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
 }
 @media (min-width: 980px) {
   .work-steps { gap: 0; }

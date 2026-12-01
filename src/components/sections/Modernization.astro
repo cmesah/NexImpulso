@@ -1,0 +1,256 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { siOpenapiinitiative, siPostgresql } from 'simple-icons';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import site from '../../content/sitio.json';
+import { procesos } from '../../content/procesos';
+
+type Service = CollectionEntry<'servicios'>;
+const { data, next } = Astro.props as { data: Service['data']; next?: Service };
+const breadcrumbs = [
+  ['Inicio', '/'],
+  ['Servicios', '/#servicios'],
+  [data.name, '/servicios/modernizacion-procesos-sistemas/'],
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service', name: data.name, description: data.description,
+      provider: { '@type': 'Organization', name: site.nombre, sameAs: site.linkedin },
+      areaServed: { '@type': 'Country', name: 'España' },
+    },
+    { '@type': 'FAQPage', mainEntity: data.faq.map(([name, text]) => ({
+      '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text },
+    })) },
+    { '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map(([name, path], index) => ({
+      '@type': 'ListItem', position: index + 1, name,
+      item: new URL(path, Astro.site ?? Astro.url).href,
+    })) },
+  ],
+};
+const profiles = [
+  'Pymes de 20 a 250 empleados que necesitan coordinar el trabajo entre varias áreas.',
+  'Equipos que registran pedidos por correo y vuelven a digitar la información en el ERP.',
+  'Empresas con un ERP de más de diez años o aplicaciones que pocas personas conocen en detalle.',
+  'Áreas de compras o facturación que pierden tiempo siguiendo aprobaciones manuales.',
+];
+const phases = [
+  ['Diagnóstico', 'Mapeamos el proceso actual y acordamos las métricas de partida.', 'table-2'],
+  ['Piloto', 'Validamos el nuevo flujo con un alcance y un grupo de usuarios acotados.', 'workflow'],
+  ['Despliegue', 'Incorporamos los cambios por fases y preparamos un plan de reversión.', 'server'],
+  ['Acompañamiento', 'Capacitamos al equipo y revisamos los resultados después de la puesta en marcha.', 'message'],
+];
+const metrics = [
+  { title: 'Minutos por pedido', before: 24, after: 9 },
+  { title: 'Pasos manuales por pedido', before: 12, after: 3 },
+  { title: 'Errores por cada 100 pedidos', before: 8, after: 2 },
+];
+const tech = [
+  'M12 2H7v3h3l3 6-7 11h4l5-8 4 8h4Z',
+  'M9 2h6v5H9zM2 17h6v5H2zm14 0h6v5h-6zM11 7h2v4h6v6h-2v-4H7v4H5v-6h6z',
+  siOpenapiinitiative.path,
+  siPostgresql.path,
+];
+---
+<BaseLayout title={data.title} description={data.description}>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')}></script>
+  <div class="modernization">
+    <section class="page-hero">
+      <div class="shell">
+        <nav class="crumbs" aria-label="Ruta de navegación">
+          <ol>{breadcrumbs.map(([name, path], index) => <li>
+            {index > 0 && <span aria-hidden="true">›</span>}
+            {index === breadcrumbs.length - 1 ? <span aria-current="page">{name}</span> : <a href={path}>{name}</a>}
+          </li>)}</ol>
+        </nav>
+        <div class="modern-hero">
+          <div>
+            <p class="eyebrow"><span></span>{data.phase} · {data.name}</p>
+            <h1>{data.hero}</h1>
+            <p class="lead">{data.intro}</p>
+            <Button href="#consulta" arrow>{data.cta}</Button>
+          </div>
+          <figure class="process-visual">
+            <div class="flow-before">
+              <h2>Antes · Datos dispersos</h2>
+              <svg aria-hidden="true" viewBox="0 0 360 124" fill="none">
+                <defs><marker id="flow-warning-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M1 1l4 2-4 2" fill="none" stroke="#ffd088"/></marker></defs>
+                <path d="M92 25 265 100M92 100 265 25M93 25H265M93 100H265" stroke="#ffd088" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#flow-warning-arrow)"/>
+                <g fill="#17375e" stroke="#7894b4"><rect x="4" y="6" width="88" height="38" rx="8"/><rect x="4" y="80" width="88" height="38" rx="8"/><rect x="268" y="6" width="88" height="38" rx="8"/><rect x="268" y="80" width="88" height="38" rx="8"/></g>
+                <g fill="white" text-anchor="middle" font-size="15"><text x="48" y="31">Correo</text><text x="48" y="105">Excel</text><text x="312" y="31">ERP</text><text x="312" y="105">Papel</text></g>
+                <circle cx="180" cy="63" r="13" fill="#ffd088"/><text x="180" y="69" fill="#382100" font-size="18" font-weight="700" text-anchor="middle">!</text>
+              </svg>
+              <p>Correo, Excel, ERP y papel con tareas duplicadas.</p>
+            </div>
+            <div class="flow-after">
+              <h2>Después · Un flujo conectado</h2>
+              <ol><li>Captura</li><li>Validación</li><li>ERP</li><li>Despacho</li></ol>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="section white-section"><div class="shell">
+      <h2>Este servicio es para ti si…</h2>
+      <ul class="grid-four profile-grid">{profiles.map(profile => <li class="problem-card"><Icon name="check" /><p>{profile}</p></li>)}</ul>
+    </div></section>
+    <section class="section"><div class="shell">
+      <h2>Qué hacemos</h2>
+      <div class="grid-three modern-cards">{data.work.map(([title, detail], index) => <article class="problem-card">
+        <svg class="work-illustration" aria-hidden="true" viewBox="0 0 156 74" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          {index === 0 && <><circle cx="16" cy="37" r="8"/><path d="M24 37h15m32 0h16m27 0h16m-6-5 6 5-6 5"/><rect x="39" y="22" width="32" height="30" rx="5"/><path d="m45 47 20-20" stroke="#a64705"/><path d="m87 37 14-14 14 14-14 14Z"/><circle cx="139" cy="37" r="8"/></>}
+          {index === 1 && <><rect x="8" y="14" width="46" height="46" rx="6"/><path d="M65 37h30m-7-7 7 7-7 7"/><rect x="109" y="6" width="35" height="16" rx="4"/><rect x="109" y="29" width="35" height="16" rx="4"/><rect x="109" y="52" width="35" height="16" rx="4"/></>}
+          {index === 2 && <><path d="m61 28-29-12m29 30L32 58m63-30 29-12M95 46l29 12"/><rect x="61" y="23" width="34" height="28" rx="6"/><g fill="#e1f4ef"><rect x="10" y="8" width="22" height="16" rx="4"/><rect x="10" y="50" width="22" height="16" rx="4"/><rect x="124" y="8" width="22" height="16" rx="4"/><rect x="124" y="50" width="22" height="16" rx="4"/></g><text x="78" y="41" text-anchor="middle" font-size="11" fill="currentColor" stroke="none">ERP</text></>}
+        </svg>
+        <h3>{title}</h3><p>{detail}</p>
+      </article>)}</div>
+    </div></section>
+    <section class="section white-section"><div class="shell">
+      <h2>Casos de uso</h2>
+      <ol class="order-flow" data-order-flow aria-label="Recorrido de un pedido">
+        {['Pedido web', 'CRM', 'ERP', 'Factura', 'Almacén'].map((step, index) => <li style={`--delay:${index * 220}ms`}>{step}</li>)}
+      </ol>
+      <div class="grid-three modern-cards">
+        {data.uses.map((use, index) => <article class="problem-card">
+          <h3>{['Seguimiento de pedidos', 'Aprobación de compras', 'Alta de clientes'][index]}</h3><p>{use}</p>
+          <figure class="screen-example">
+            <figcaption>Pantalla de ejemplo</figcaption>
+            {index === 0 ? <dl><div><dt>Pedido</dt><dd>#1042</dd></div><div><dt>Estado</dt><dd>En preparación</dd></div><div><dt>Responsable</dt><dd>Almacén</dd></div></dl>
+              : index === 1 ? <><dl><div><dt>Solicitud</dt><dd>Material de oficina</dd></div><div><dt>Estado</dt><dd>Pendiente</dd></div></dl><span class="demo-action">Aprobar</span></>
+              : <dl><div><dt>Origen</dt><dd>CRM</dd></div><div><dt>Destino</dt><dd>ERP</dd></div><div><dt>Estado</dt><dd>Sincronizado</dd></div></dl>}
+          </figure>
+        </article>)}
+      </div>
+      <div class="inline-cta"><h3>¿Te reconoces en alguno?</h3><Button href="#consulta" arrow>Revisamos tu proceso gratis</Button></div>
+    </div></section>
+    <section class="section"><div class="shell">
+      <h2>Qué recibes al terminar</h2>
+      <ul class="grid-four profile-grid">{['Mapa del proceso actual y futuro', 'Hoja de ruta priorizada', 'Solución implementada y validada', 'Documentación y capacitación del equipo'].map(item => <li class="problem-card"><Icon name="check" /><p>{item}</p></li>)}</ul>
+      <h2 class="timeline-heading">Cómo es un proyecto típico</h2>
+      <p class="modern-muted">Secuencia orientativa. Los plazos dependen del alcance y las integraciones.</p>
+      <ol class="modern-timeline">{phases.map(([title, detail, icon]) => <li><span class="icon-box"><Icon name={icon} /></span><h3>{title}</h3><p>{detail}</p></li>)}</ol>
+    </div></section>
+    <section class="section white-section"><div class="shell">
+      <h2>Resultados que medimos</h2>
+      <p class="modern-muted">Cifras ilustrativas de un proceso de pedidos antes y después de automatizarlo.</p>
+      <div class="grid-three modern-cards">{metrics.map(({ title, before, after }) => <article class="problem-card">
+        <h3>{title}</h3>
+        <div class="metric-bar"><span>Antes</span><meter min="0" max={before} value={before} aria-label={`Antes, ${title}`}></meter><strong>{before}</strong></div>
+        <div class="metric-bar metric-after"><span>Después</span><meter min="0" max={before} value={after} aria-label={`Después, ${title}`}></meter><strong>{after}</strong></div>
+      </article>)}</div>
+    </div></section>
+    <section class="section"><div class="shell">
+      <h2>Tecnologías</h2>
+      <ul class="modern-logos">{data.tech.map((name, index) => <li>
+        <svg role="img" aria-label={name} viewBox="0 0 24 24" fill="currentColor" width="34" height="34"><path d={tech[index]} /></svg>
+        <span aria-hidden="true">{name}</span>
+      </li>)}</ul>
+    </div></section>
+    <section class="section white-section"><div class="shell faq-grid">
+      <h2>Preguntas frecuentes</h2>
+      <div class="modern-faq">{data.faq.map(([question, answer], index) => <div>
+        <h3><button type="button" aria-expanded="true" aria-controls={`respuesta-${index}`}>{question}<Icon name="plus" size={18} /></button></h3>
+        <p id={`respuesta-${index}`}>{answer}</p>
+      </div>)}</div>
+    </div></section>
+    <section class="section dark-section" id="consulta"><div class="shell">
+      <p class="modern-proof">En una entidad financiera, nuestro equipo lideró la digitalización de expedientes de crédito inmobiliario y redujo en aproximadamente un 50 % el tiempo de tramitación. <a href="/casos">Conoce el caso</a></p>
+      <h2>{data.cta}</h2><p class="lead">En 30 minutos revisamos tu situación y valoramos contigo por dónde empezar.</p>
+      <form class="process-picker" action="/contacto/" method="get">
+        <label for="proceso-consulta">¿Qué proceso quieres mejorar?</label>
+        <div class="actions">
+          <select id="proceso-consulta" name="proceso" required>
+            <option value="">Selecciona un proceso</option>
+            {procesos.map(([value, label]) => <option value={value}>{label}</option>)}
+          </select>
+          <Button type="submit" arrow>Solicitar diagnóstico gratuito</Button>
+        </div>
+      </form>
+      {next && <Button variant="text" href={'/servicios/' + next.id} arrow>Siguiente paso · {next.data.name}</Button>}
+    </div></section>
+  </div>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.modern-faq button').forEach(button => {
+    const answer = document.getElementById(button.getAttribute('aria-controls') ?? '');
+    if (!answer) return;
+    button.setAttribute('aria-expanded', 'false');
+    answer.hidden = true;
+    button.addEventListener('click', () => {
+      button.setAttribute('aria-expanded', String(answer.hidden));
+      answer.hidden = !answer.hidden;
+    });
+  });
+  const flow = document.querySelector('[data-order-flow]');
+  if (flow && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      flow.classList.add('flow-visible');
+      observer.disconnect();
+    }, { threshold: 0.35 });
+    observer.observe(flow);
+  }
+</script>
+
+<style>
+  .crumbs { margin-bottom: clamp(1.5rem, 4vw, 3rem); color: var(--color-muted); font-size: .9rem; }
+  .crumbs ol, .crumbs li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .55rem; }
+  .crumbs a, .modern-proof a { text-decoration: underline; text-underline-offset: .2em; }
+  .modern-hero { display: grid; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
+  .modern-hero h1 { font-size: clamp(2.35rem, 5vw, 4.65rem); }
+  .process-visual { padding: clamp(1rem, 3vw, 1.65rem); border-radius: 20px; background: var(--color-ink); color: white; }
+  .process-visual h2 { font-size: 1.05rem; letter-spacing: 0; }
+  .flow-before svg { display: block; width: 100%; max-height: 9rem; margin-block: .8rem; }
+  .flow-before p { font-size: .88rem; color: var(--color-on-dark); }
+  .flow-after { border-top: 1px solid #456184; margin-top: 1rem; padding-top: 1rem; }
+  .flow-after ol { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
+  .flow-after li { padding: .3rem .6rem; border: 1px solid #4adcc8; border-radius: .5rem; color: #aaf5e7; font-size: .82rem; }
+  .profile-grid, .modern-cards { margin-top: 1.4rem; }
+  .work-illustration { display: block; width: 9.75rem; max-width: 100%; margin-bottom: .85rem; color: #08736a; }
+  .modern-muted, .modern-timeline p, .modern-faq p { color: #45556e; }
+  .modern-muted { margin-top: .5rem; }
+  .order-flow { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin-block: 1.25rem; }
+  .order-flow li { position: relative; border: 1px solid #9abdb9; background: #e7f6f3; color: #074e48; padding: .55rem .8rem; border-radius: .5rem; font-weight: 650; }
+  .order-flow li:not(:last-child)::after { content: '›'; position: absolute; left: calc(100% + .4rem); }
+  .order-flow.flow-visible li { animation: highlight-node .95s ease both; animation-delay: var(--delay); }
+  @keyframes highlight-node {
+    50% { background: #8de7d7; border-color: #08736a; box-shadow: 0 0 0 3px #08736a40; }
+  }
+  .screen-example { margin-top: 1rem; border: 1px solid var(--color-line); border-radius: .6rem; background: #f3f6fa; padding: .75rem; font-size: .87rem; }
+  .screen-example figcaption { color: #45556e; margin-bottom: .4rem; font-size: .8rem; }
+  .screen-example dl div { display: flex; justify-content: space-between; gap: .5rem; padding-block: .25rem; border-top: 1px solid var(--color-line); }
+  .screen-example dd { font-weight: 650; text-align: right; }
+  .demo-action { display: inline-block; padding: .15rem .55rem; border-radius: .35rem; background: #08736a; color: white; margin-top: .35rem; }
+  .inline-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; border-radius: .85rem; background: var(--color-mint); padding: 1.1rem; }
+  .timeline-heading { margin-top: clamp(2rem, 5vw, 4rem); }
+  .modern-timeline { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 13rem),1fr)); gap: 1rem; margin-top: 1.4rem; }
+  .modern-timeline li { padding-top: .8rem; border-top: 2px solid #08736a; }
+  .modern-timeline h3 { margin-block: .65rem .35rem; }
+  .metric-bar { display: grid; grid-template-columns: 4.4rem 1fr 2rem; align-items: center; gap: .5rem; margin-top: .55rem; font-size: .86rem; }
+  .metric-bar meter { width: 100%; height: 1rem; accent-color: #456184; }
+  .metric-bar meter::-webkit-meter-optimum-value { background: #456184; }
+  .metric-after meter::-webkit-meter-optimum-value { background: #08736a; }
+  .metric-after meter { accent-color: #08736a; }
+  .modern-logos { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 1.4rem; }
+  .modern-logos li { display: flex; align-items: center; gap: .55rem; font-size: .87rem; font-weight: 650; }
+  .modern-logos li:nth-child(-n+2) svg { color: #a64705; }
+  .modern-logos li:nth-child(3) svg { color: #3a770d; }
+  .modern-logos li:nth-child(4) svg { color: #30638a; }
+  .modern-faq > div { border-top: 1px solid var(--color-line); }
+  .modern-faq > div:last-child { border-bottom: 1px solid var(--color-line); }
+  .modern-faq button { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: .8rem; text-align: left; padding-block: 1rem; cursor: pointer; font: 650 1rem var(--font-sans); }
+  .modern-faq button svg { flex: none; color: #08736a; }
+  .modern-faq button[aria-expanded="true"] svg { transform: rotate(45deg); }
+  .modern-faq p { padding-bottom: 1rem; }
+  .modern-proof { max-width: 66ch; margin-bottom: 1.5rem; padding: .9rem 1.1rem; border-left: 3px solid var(--color-turquoise); background: #17375e; color: white; }
+  .process-picker { margin-bottom: 1rem; }
+  .process-picker label { display: block; margin-bottom: .4rem; font-weight: 650; }
+  .process-picker .actions { margin-top: 0; }
+  .process-picker select { min-height: 44px; border: 1px solid #9abdb9; border-radius: .5rem; background: white; color: #0c1e43; padding: .55rem; }
+  @media (min-width: 850px) { .modern-hero { grid-template-columns: 1.12fr .88fr; } }
+  @media (prefers-reduced-motion: reduce) { .order-flow.flow-visible li { animation: none; } }
+</style>

@@ -13,15 +13,15 @@
   ],
   "work": [
     [
-      "Rediseño de flujos",
-      "Dibujamos el recorrido real del trabajo y priorizamos los pasos que se pueden simplificar."
+      "Automatización de procesos",
+      "Mapeamos el flujo actual y simplificamos los pasos antes de automatizarlos."
     ],
     [
-      "Modernización gradual",
-      "Revisamos qué partes del sistema conviene actualizar por separado y preparamos la transición."
+      "Modernización de aplicaciones",
+      "Separamos los módulos que conviene renovar primero y preparamos una transición gradual."
     ],
     [
-      "Integración de ERP y CRM",
+      "Integración ERP y CRM",
       "Conectamos aplicaciones para que compartan los datos necesarios de forma trazable."
     ]
   ],
@@ -36,22 +36,55 @@
     "Errores de registro"
   ],
   "tech": [
-    "Bizagi",
-    "Microsoft Power Apps",
+    "AWS Lambda",
+    "AWS Step Functions",
+    "APIs REST con OpenAPI",
     "PostgreSQL"
   ],
   "faq": [
     [
       "¿Hay que sustituir mi ERP?",
-      "Primero revisamos qué flujos e integraciones admite el ERP que ya utilizas."
+      "En la mayoría de los casos podemos conectarlo con el resto de herramientas y automatizar los procesos que lo rodean. Si el ERP ya no cubre las necesidades del negocio o mantenerlo cuesta más que cambiarlo, te mostramos los números para tomar la decisión."
     ],
     [
-      "¿Cómo sé si merece la pena?",
-      "Medimos el tiempo y los errores del proceso actual y comparamos el resultado después de un piloto."
+      "¿Cómo sé si merece la pena modernizar un proceso?",
+      "En el diagnóstico medimos cuánto tiempo consume, cuántos pasos manuales tiene y con qué frecuencia genera errores. Con esos datos estimamos el ahorro y lo comparamos con el costo del proyecto."
+    ],
+    [
+      "¿Cuánto tarda un proyecto?",
+      "Una automatización acotada, como digitalizar las aprobaciones de compras, puede estar en marcha en pocas semanas. Una modernización de sistemas se planifica por fases. Antes de empezar recibes una propuesta con plazos concretos."
+    ],
+    [
+      "¿Cuánto cuesta?",
+      "Tras el diagnóstico gratuito te presentamos un presupuesto cerrado por fases. Podemos empezar con un piloto pequeño para revisar los resultados antes de ampliar la inversión."
+    ],
+    [
+      "¿Tendremos que parar la operación?",
+      "Implementamos los cambios por fases y los probamos con datos reales o de prueba. Si hace falta una interrupción, acordamos contigo la ventana y el plan para volver atrás."
+    ],
+    [
+      "Nuestra aplicación es antigua y nadie la conoce bien. ¿Pueden trabajar con ella?",
+      "Sí. Empezamos por analizar su funcionamiento y sus datos, documentamos lo esencial y decidimos qué partes conviene conectar, renovar o sustituir de forma gradual."
+    ],
+    [
+      "¿Podemos seguir usando nuestras hojas de cálculo y herramientas actuales?",
+      "Sí. Siempre que sea posible aprovechamos tus herramientas. Podemos conectar las hojas de cálculo al ERP o al CRM, o convertirlas en una aplicación sencilla para reducir la copia manual."
+    ],
+    [
+      "¿Usan herramientas low-code o desarrollo a medida?",
+      "Elegimos según el proceso. Las herramientas low-code suelen encajar en flujos y aplicaciones internas. Para procesos críticos o complejos, desarrollamos integraciones a medida con APIs y servicios en la nube."
+    ],
+    [
+      "¿Cómo protegen nuestros datos durante el proyecto?",
+      "Acordamos los accesos antes de empezar, aplicamos permisos mínimos y priorizamos datos anonimizados o de prueba. Acordamos con el cliente los requisitos del RGPD que correspondan y revocamos los accesos al terminar."
+    ],
+    [
+      "¿Qué pasa cuando el proyecto termina?",
+      "Entregamos la documentación, capacitamos a tu equipo y comparamos los resultados con las métricas iniciales. Si lo necesitas, podemos acordar soporte y mejora continua."
     ]
   ],
   "title": "Modernización de procesos y sistemas para pymes | Nexo Impulso",
-  "description": "Te ayudamos a renovar aplicaciones heredadas, automatizar flujos y conectar tu ERP y tu CRM.",
+  "description": "Modernización de procesos y sistemas para pymes en España. Automatizamos tareas, renovamos aplicaciones e integramos ERP y CRM. Diagnóstico gratuito de 30 minutos.",
   "summary": [
     "Migración de sistemas heredados",
     "Automatización de flujos",

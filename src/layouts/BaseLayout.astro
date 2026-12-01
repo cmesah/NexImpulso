@@ -16,6 +16,7 @@ const schema = {
   url: Astro.site || undefined,
   sameAs: site.linkedin ? [site.linkedin] : undefined,
   email: site.email || undefined,
+  telephone: site.telefono || undefined,
   image: image || undefined,
 };
 ---
@@ -39,6 +40,7 @@ const schema = {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;family=JetBrains+Mono:wght@400..600&amp;family=Space+Grotesk:wght@500..700&amp;display=swap" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')}></script>
+    <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
