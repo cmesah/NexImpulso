@@ -1,12 +1,40 @@
 ---
 import Icon from './Icon.astro';
-const { items } = Astro.props as { items: [string, string][] };
+const { items, buttonAccordion = false } = Astro.props as { items: [string, string][]; buttonAccordion?: boolean };
 ---
-<div class="faq">
+{buttonAccordion ? <div class="faq faq-buttons" data-faq-buttons>
+  {items.map(([question, answer], index) => (
+    <div>
+      <h3><button type="button" aria-expanded="true" aria-controls={`cloud-faq-${index}`}>{question}<Icon name="plus" size={18} /></button></h3>
+      <p id={`cloud-faq-${index}`}>{answer}</p>
+    </div>
+  ))}
+</div> : <div class="faq">
   {items.map(([question, answer]) => (
     <details>
       <summary>{question}<Icon name="plus" size={18} /></summary>
       <p>{answer}</p>
     </details>
   ))}
-</div>
+</div>}
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-faq-buttons] button').forEach(button => {
+    const answer = document.getElementById(button.getAttribute('aria-controls') ?? '');
+    if (!answer) return;
+    answer.hidden = true;
+    button.setAttribute('aria-expanded', 'false');
+    button.addEventListener('click', () => {
+      answer.hidden = !answer.hidden;
+      button.setAttribute('aria-expanded', String(!answer.hidden));
+    });
+  });
+</script>
+
+<style>
+  .faq-buttons > div { border-block-start: 1px solid var(--color-line); }
+  .faq-buttons > div:last-child { border-block-end: 1px solid var(--color-line); }
+  .faq-buttons button { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: .75rem; padding-block: 1rem; text-align: left; cursor: pointer; font: 650 1rem var(--font-sans); }
+  .faq-buttons button svg { flex: none; color: var(--color-accent); }
+  .faq-buttons button[aria-expanded="true"] svg { transform: rotate(45deg); }
+</style>

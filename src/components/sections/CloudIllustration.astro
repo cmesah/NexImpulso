@@ -1,0 +1,50 @@
+---
+const { kind } = Astro.props as { kind: 'overview' | 'migration' | 'costs' | 'recovery' };
+---
+{kind === 'overview' ?
+  <svg class="overview" aria-hidden="true" viewBox="0 0 480 242" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g class="office">
+      <path d="M22 182V83l59-42 59 42v99Z" fill="#163456" stroke="#718aa9"/>
+      <rect x="53" y="97" width="56" height="23" rx="4" stroke="#bed0e5"/>
+      <rect x="53" y="127" width="56" height="23" rx="4" stroke="#bed0e5"/>
+      <path d="M62 108h2m-2 30h2m10-30h24m-24 30h24" stroke="#bed0e5"/>
+      <path d="m108 68 13-22 13 22Z" fill="#ffdb8a" stroke="#ffdb8a"/>
+      <path d="M121 54v5m0 4h.01" stroke="#061c45"/>
+    </g>
+    <path class="route" d="M152 121h89m-11-9 11 9-11 9" stroke="#64e3d2" stroke-dasharray="5 6"/>
+    <g class="destination" stroke="#64e3d2">
+      <path d="M281 188a32 32 0 0 1-13-61 47 47 0 0 1 43-58 52 52 0 0 1 98 21 49 49 0 0 1-1 98Z" fill="#103455"/>
+      <rect x="285" y="117" width="51" height="32" rx="5"/><rect x="372" y="117" width="51" height="32" rx="5"/>
+      <path d="M336 133h36m-62 16v14h87v-14"/>
+      <ellipse cx="354" cy="162" rx="12" ry="5" fill="#103455"/>
+      <path d="M342 162v13c0 7 24 7 24 0v-13" fill="#103455"/>
+      <rect x="344" y="87" width="20" height="15" rx="3"/><path d="M348 87v-5a6 6 0 0 1 12 0v5"/>
+    </g>
+  </svg>
+  : <svg class="mini" aria-hidden="true" viewBox="0 0 190 73" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    {kind === 'migration' && <>
+      <circle cx="18" cy="29" r="6"/><path d="M7 47a11 11 0 0 1 22 0m7-11h15m24-15h18v30H75m18-15h22m23 0h19"/>
+      <rect x="51" y="12" width="24" height="19" rx="4"/><rect x="51" y="42" width="24" height="19" rx="4"/>
+      <ellipse cx="126" cy="26" rx="11" ry="5"/><path d="M115 26v20c0 7 22 7 22 0V26"/>
+      <path d="M157 22h15l9 9v20h-24Zm15 0v10h9"/>
+    </>}
+    {kind === 'costs' && <>
+      <path d="M12 14v46h164"/><path d="M12 30h164" stroke-dasharray="4 5"/>
+      <path d="M26 50h14v10H26zm26-5h14v15H52zm26-7h14v22H78zm26 4h14v18h-14zm26-23h14v41h-14zm26 21h14v20h-14z" fill="#d2eee8"/>
+      <path d="m146 16 7-12 7 12Z" stroke="#9c460c"/>
+    </>}
+    {kind === 'recovery' && <>
+      <path d="M20 35h151m-7-6 7 6-7 6"/><circle cx="34" cy="35" r="6" fill="#e1f4ef"/><circle cx="94" cy="35" r="6" fill="#e1f4ef"/><circle cx="151" cy="35" r="6" fill="#e1f4ef"/>
+      <path d="M34 22v-8h60v8m0 26v8h57v-8" stroke-dasharray="4 4"/>
+    </>}
+  </svg>}
+<style>
+  .overview { display: block; width: 100%; height: auto; background: var(--color-ink); border-radius: 18px; }
+  .mini { width: min(100%, 12rem); height: auto; color: #08736a; }
+  @media (prefers-reduced-motion: no-preference) {
+    .overview :is(.office,.route,.destination) { animation: cloud-appear .5s ease-out both; }
+    .overview .route { animation-delay: .14s; }
+    .overview .destination { animation-delay: .28s; }
+  }
+  @keyframes cloud-appear { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+</style>
