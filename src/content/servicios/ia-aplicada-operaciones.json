@@ -3,12 +3,13 @@
   "phase": "Automatizar",
   "icon": "sparkles",
   "name": "IA aplicada a operaciones",
-  "hero": "Aplica IA donde pueda ahorrar tiempo medible",
-  "intro": "Te ayudamos a clasificar documentos y correos, crear asistentes internos y evaluar previsiones e informes.",
+  "hero": "Deja que la IA haga el trabajo repetitivo. Tu equipo, en lo que importa.",
+  "intro": "Leemos tus facturas y correos, respondemos consultas internas y preparamos informes con IA, siempre con revisión humana y con tus datos protegidos.",
   "cta": "Evalúa tu preparación para la IA",
   "symptoms": [
-    "Tu equipo revisa manualmente los mismos tipos de documentos.",
-    "Las consultas internas requieren buscar en varias carpetas.",
+    "Tu equipo revisa a mano los mismos tipos de documentos todos los días.",
+    "Las mismas preguntas de clientes llegan por WhatsApp y correo una y otra vez.",
+    "Las consultas internas obligan a buscar en varias carpetas.",
     "Preparar un informe o una previsión lleva horas cada semana."
   ],
   "work": [
@@ -26,9 +27,11 @@
     ]
   ],
   "uses": [
-    "Extraer referencias y cantidades de pedidos en PDF.",
-    "Orientar consultas internas sobre procedimientos vigentes.",
-    "Preparar un borrador de informe operativo con datos revisados."
+    "Lectura automática de facturas electrónicas (DIAN, CFDI) y carga al ERP.",
+    "Asistente por WhatsApp para preguntas frecuentes y estado de pedidos.",
+    "Clasificación de correos y solicitudes con asignación de responsable.",
+    "Asistente interno que responde sobre procedimientos citando el documento fuente.",
+    "Previsión de demanda o inventario y borradores automáticos de informes."
   ],
   "results": [
     "Tiempo de revisión humana",
@@ -42,16 +45,48 @@
   ],
   "faq": [
     [
-      "¿Puedo empezar con pocos datos?",
-      "Para documentos, una muestra representativa permite plantear un piloto. Para previsión, necesitamos revisar la cobertura y calidad del histórico."
+      "¿Puedo empezar si tengo pocos datos?",
+      "Sí. Muchos casos, como leer facturas o responder consultas sobre tus procedimientos, funcionan con tus documentos actuales y no necesitan grandes volúmenes de datos. En el diagnóstico revisamos qué tienes y te decimos qué es viable."
     ],
     [
-      "¿Quién revisa las respuestas?",
-      "Acordamos qué resultados necesitan validación humana y qué datos puede consultar cada perfil."
+      "¿Quién revisa lo que hace la IA?",
+      "Tu equipo, en los puntos que acordemos. Diseñamos cada solución para que los casos con dudas o las decisiones importantes pasen por una persona antes de aplicarse. La IA hace el trabajo pesado; la última palabra es tuya."
+    ],
+    [
+      "¿La IA puede equivocarse?",
+      "Sí, como cualquier sistema. Por eso medimos la exactitud antes de ponerla en marcha, marcamos los resultados con baja confianza para revisión humana y hacemos que los asistentes muestren siempre la fuente de sus respuestas."
+    ],
+    [
+      "¿Mis datos se usan para entrenar modelos de IA públicos?",
+      "Antes de implementar, te explicamos qué datos se procesan, dónde y bajo qué condiciones. Confirmamos con el proveedor y contigo el tratamiento, el cifrado y los accesos. [Validar procesamiento en tu entorno cloud y exclusión del entrenamiento de modelos públicos.]"
+    ],
+    [
+      "¿Cumple con la ley de protección de datos de mi país?",
+      "Diseñamos cada solución teniendo en cuenta la normativa aplicable, como la Ley 1581 en Colombia, la LGPD en Brasil o la ley federal de protección de datos en México. Te recomendamos validar los aspectos legales con tu asesor jurídico."
+    ],
+    [
+      "¿Cuánto cuesta implementar IA en mi empresa?",
+      "Depende del proceso y del volumen. Te recomendamos empezar con un piloto acotado y precio fijo para medir resultados reales antes de invertir más. Además, el costo de uso de los modelos se estima por adelantado y se controla con alertas."
+    ],
+    [
+      "¿Cuánto tiempo tarda en estar funcionando?",
+      "Un piloto sobre un proceso concreto suele estar listo en pocas semanas. Te entregamos un plan con plazos y métricas antes de empezar, y decidimos juntos si escalarlo según los resultados."
+    ],
+    [
+      "¿Se puede conectar con mi ERP, CRM o WhatsApp?",
+      "En el diagnóstico revisamos las integraciones de tu ERP, CRM o WhatsApp. Si la plataforma y los permisos lo permiten, podemos registrar los resultados automáticamente. [Confirmar integración con WhatsApp Business API y compatibilidad por ERP.]"
+    ],
+    [
+      "¿La IA va a reemplazar a mi equipo?",
+      "No es el objetivo. La IA se encarga de tareas repetitivas como leer documentos o responder las mismas preguntas, para que tu equipo dedique su tiempo a atender clientes, decidir y mejorar el negocio."
+    ],
+    [
+      "¿Cómo sabré si el proyecto funcionó?",
+      "Antes de empezar acordamos las métricas, como el tiempo por documento, el porcentaje de campos correctos o las consultas resueltas, y las comparamos con el proceso actual. Si el piloto no demuestra valor, te lo decimos con datos."
     ]
   ],
-  "title": "IA aplicada a operaciones para pymes | Nexo Impulso",
-  "description": "Te ayudamos a clasificar documentos y correos, crear asistentes internos y evaluar previsiones e informes.",
+  "title": "IA aplicada a operaciones para empresas en Latinoamérica | Nexo Impulso",
+  "description": "Automatizamos la lectura de facturas y documentos, creamos asistentes internos y por WhatsApp, y preparamos previsiones e informes con IA. Con revisión humana y tus datos protegidos. Diagnóstico gratuito.",
   "summary": [
     "Clasificación de documentos y correos",
     "Asistentes internos",
