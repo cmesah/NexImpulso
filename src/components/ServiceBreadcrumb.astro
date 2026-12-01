@@ -1,0 +1,14 @@
+---
+const { name } = Astro.props as { name: string };
+---
+<nav aria-label="Ruta de navegación" class="service-breadcrumb">
+  <ol>
+    <li><a href="/">Inicio</a></li>
+    <li><span aria-hidden="true">›</span><a href="/#servicios">Servicios</a></li>
+    <li aria-current="page"><span aria-hidden="true">›</span>{name}</li>
+  </ol>
+</nav>
+<style>
+  .service-breadcrumb { margin-bottom: clamp(1.25rem, 3vw, 2.5rem); font-size: .9rem; }
+  ol, li { display: flex; flex-wrap: wrap; gap: .55rem; }
+</style>

@@ -1,7 +1,8 @@
 ---
 import Button from './Button.astro';
 import copy from '../content/contacto.json';
-const { name = 'diagnostico' } = Astro.props;
+import { aiTopics } from '../content/ia-contacto';
+const { name = 'diagnostico', contactPage = false } = Astro.props;
 ---
 <form class="contact-form" name={name} method="POST" action="/gracias/" data-netlify="true" netlify-honeypot="bot-field">
   <input type="hidden" name="form-name" value={name} />
@@ -11,6 +12,18 @@ const { name = 'diagnostico' } = Astro.props;
     <label>{copy.fields[1]} <input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
   </div>
   <label>{copy.fields[2]} <input name="empresa" autocomplete="organization" required maxlength="160" /></label>
+  {contactPage && <>
+    <input type="hidden" name="motivo" data-ai-reason disabled />
+    <div data-ai-topic hidden>
+      <p>Motivo · IA aplicada a operaciones</p>
+      <label>¿Qué quieres automatizar?
+        <select name="automatizacion" disabled>
+          <option value="">Selecciona una opción</option>
+          {aiTopics.map(([value, label]) => <option value={value}>{label}</option>)}
+        </select>
+      </label>
+    </div>
+  </>}
   <label>{copy.fields[3]} <textarea name="mensaje" rows="4" required maxlength="2500"></textarea></label>
   <div class="check-row">
     <p class="privacy-summary">{copy.privacySummary}</p>
@@ -19,3 +32,18 @@ const { name = 'diagnostico' } = Astro.props;
   </div>
   <Button type="submit" arrow>{copy.submit}</Button>
 </form>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const reason = document.querySelector<HTMLInputElement>('[data-ai-reason]');
+  const container = document.querySelector<HTMLElement>('[data-ai-topic]');
+  const select = container?.querySelector('select');
+  if (reason && container && select && params.get('motivo') === 'ia-aplicada-operaciones') {
+    reason.value = 'IA aplicada a operaciones';
+    reason.disabled = false;
+    container.hidden = false;
+    select.disabled = false;
+    const topic = params.get('automatizacion');
+    if (topic && Array.from(select.options).some(option => option.value === topic)) select.value = topic;
+  }
+</script>

@@ -22,7 +22,7 @@ const Heading = page ? 'h1' : 'h2';
       {site.calendly && <Button href={site.calendly} variant="outline" arrow>{copy.book}</Button>}
     </div>
     <div id={page ? undefined : "solicitud-diagnostico"}>
-      <ContactForm name={page ? 'diagnostico-contacto' : 'diagnostico-inicio'} />
+      <ContactForm contactPage={page} name={page ? 'diagnostico-contacto' : 'diagnostico-inicio'} />
     </div>
   </div>
 </section>

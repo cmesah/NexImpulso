@@ -1,0 +1,80 @@
+---
+const { kind } = Astro.props as { kind: 'invoice' | 'chat' | 'forecast' | 'whatsapp' | 'security' };
+const fields = [
+  ['Proveedor', 'Suministros Ejemplo'],
+  ['NIT/RFC', 'DEMO-000'],
+  ['Fecha', '15/06/2026'],
+  ['Subtotal', 'USD 100,00'],
+  ['IVA', 'USD 19,00'],
+  ['Total', 'USD 119,00'],
+];
+---
+{kind === 'invoice' && <figure class="demo">
+  <figcaption>Demostración simulada · Datos ficticios</figcaption>
+  <div class="invoice-demo">
+    <div class="invoice">
+      <strong>Factura de ejemplo</strong>
+      <dl>{fields.map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+    </div>
+    <div class="extraction">
+      <strong>Campos extraídos</strong>
+      <dl>{fields.map(([name, value]) => <div>
+        <dt>{name}</dt><dd>{value} <span class:list={['confidence', name === 'NIT/RFC' && 'review']}>{name === 'NIT/RFC' ? 'Revisión humana' : 'Alta'}</span></dd>
+      </div>)}</dl>
+    </div>
+  </div>
+</figure>}
+{kind === 'chat' && <figure class="demo">
+  <figcaption>Consulta interna simulada</figcaption>
+  <p class="bubble user">¿Cuál es el procedimiento para una devolución?</p>
+  <p class="bubble">Registra la solicitud y verifica el comprobante antes de enviarla a revisión. <cite>Manual de devoluciones v3, pág. 4 (documento ficticio).</cite></p>
+</figure>}
+{kind === 'forecast' && <figure class="demo">
+  <figcaption>Previsión simulada · Datos ficticios</figcaption>
+  <svg viewBox="0 0 280 114" aria-hidden="true" fill="none">
+    <path d="M12 12v90h256" stroke="#a9c1d9"/>
+    <path d="m135 61 39-22 44-12 50-16v53l-50 13-44-3Z" fill="#126c68"/>
+    <path d="m14 89 39-18 25 6 31-22 26 6" stroke="#fff" stroke-width="3"/>
+    <path d="m135 61 39-5 44-4 50-15" stroke="#64e3d2" stroke-width="3"/>
+    <path d="M15 70h253" stroke="#a9c1d9" stroke-dasharray="4 5"/>
+  </svg>
+  <ul class="legend"><li>Histórico</li><li>Previsión</li><li>Banda de confianza</li><li>Referencia sencilla</li></ul>
+</figure>}
+{kind === 'whatsapp' && <figure class="demo">
+  <figcaption>Conversación simulada · Pedido ficticio</figcaption>
+  <p class="bubble user">Hola, ¿cómo va mi pedido DEMO-104?</p>
+  <p class="bubble">Tu pedido está en preparación. ¿Quieres que te comunique con una persona para revisar la entrega?</p>
+</figure>}
+{kind === 'security' && <figure class="demo">
+  <figcaption>Tu cuenta cloud · Arquitectura ilustrativa</figcaption>
+  <div class="secure-box">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#64e3d2" width="32" height="32"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+    <ul class="legend"><li>Documentos</li><li>Modelo de IA</li><li>Base de conocimiento</li></ul>
+  </div>
+</figure>}
+<style>
+  .demo { min-width: 0; border-radius: 1rem; background: var(--color-ink); color: white; padding: clamp(.85rem, 2.4vw, 1.4rem); }
+  figcaption { margin-bottom: .85rem; color: #b7cfeb; font: .78rem var(--font-mono); }
+  .invoice-demo { display: grid; gap: .65rem; }
+  .invoice, .extraction { min-width: 0; overflow: hidden; position: relative; border-radius: .65rem; padding: .65rem; }
+  .invoice { background: #edf4fb; color: var(--color-ink); }
+  .invoice::after { content: ''; pointer-events: none; position: absolute; inset: 0 0 auto; height: 2px; background: #08736a; opacity: 0; }
+  .extraction { border: 1px solid #547399; background: #103455; }
+  dl { margin-top: .5rem; font-size: .79rem; }
+  dl div { border-top: 1px solid #7990a77a; padding-block: .3rem; }
+  dd { overflow-wrap: anywhere; }
+  dt { font-weight: 650; }
+  .confidence { display: inline-block; margin-top: .15rem; color: #a6fae8; font-size: .72rem; }
+  .review { color: #ffdb8a; }
+  .bubble { width: fit-content; max-width: 90%; border-radius: .7rem; background: #173a62; padding: .65rem .8rem; margin-top: .6rem; }
+  .bubble.user { margin-left: auto; background: #b8f1e6; color: var(--color-ink); }
+  cite { display: block; margin-top: .35rem; color: #a6fae8; font-size: .8rem; }
+  .legend { display: flex; flex-wrap: wrap; gap: .45rem; font-size: .8rem; }
+  .legend li { border: 1px solid #587ca2; border-radius: .35rem; padding: .2rem .4rem; }
+  .secure-box { border: 1px dashed #64e3d2; border-radius: .6rem; display: grid; gap: .7rem; padding: .8rem; }
+  @media (min-width: 450px) { .invoice-demo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .invoice::after { animation: scan 1.5s ease-out both; }
+    @keyframes scan { 0% { top: 0; opacity: 1; } 90% { opacity: 1; } 100% { top: calc(100% - 2px); opacity: 0; } }
+  }
+</style>

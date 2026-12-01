@@ -1,6 +1,13 @@
 ---
 import Icon from './Icon.astro';
-import site from '../content/sitio.json';
-const number = site.whatsapp.replace(/[^0-9]/g, '');
+import { whatsappUrl } from '../lib/whatsapp';
+const { message } = Astro.props as { message?: string };
+const href = whatsappUrl(message);
 ---
-{number && <a href={'https://wa.me/' + number} class="whatsapp" aria-label="Contactar con nosotros por WhatsApp"><Icon name="message" /></a>}
+{href && <a href={href} class:list={['whatsapp', message && 'whatsapp-service']} aria-label="Contactar con nosotros por WhatsApp"><Icon name="message" /></a>}
+
+<style>
+  @media (max-width: 679px) {
+    .whatsapp-service { width: 44px; height: 44px; display: grid; inset-block-end: max(.75rem, env(safe-area-inset-bottom)); inset-inline-end: .5rem; }
+  }
+</style>

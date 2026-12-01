@@ -6,6 +6,9 @@ import Icon from '../components/Icon.astro';
 import Button from '../components/Button.astro';
 import Modernization from '../components/sections/Modernization.astro';
 import CloudIllustration from '../components/sections/CloudIllustration.astro';
+import AIOperations from '../components/sections/AIOperations.astro';
+import ServiceBreadcrumb from '../components/ServiceBreadcrumb.astro';
+import '../styles/service.css';
 import FAQ from '../components/FAQ.astro';
 const { service } = Astro.props as { service: CollectionEntry<'servicios'> };
 const { data } = service;
@@ -19,12 +22,11 @@ function logoFor(brand: string) {
 }
 ---
 {service.id === 'modernizacion-procesos-sistemas' ? <Modernization {data} /> :
+service.id === 'ia-aplicada-operaciones' ? <AIOperations {data} /> :
 <BaseLayout title={data.title} description={data.description}>
   <section class="page-hero"><div class="shell">
-    {cloud && <nav class="cloud-breadcrumb" aria-label="Ruta de navegación">
-      <ol><li><a href="/">Inicio</a></li><li><a href="/#servicios">Servicios</a></li><li aria-current="page">{data.name}</li></ol>
-    </nav>}
-    <div class:list={[cloud && 'cloud-hero']}>
+    {cloud && <ServiceBreadcrumb name={data.name} />}
+    <div class:list={[cloud && 'service-hero']}>
       <div>
         <p class="eyebrow"><span></span>{data.phase} · {data.name}</p>
         <h1>{data.hero}</h1><p class="lead">{data.intro}</p>
@@ -45,7 +47,7 @@ function logoFor(brand: string) {
   <section class="section white-section"><div class="shell faq-grid"><div><h2>Casos de uso</h2><ul class="check-list">{data.uses.map((use: string) => <li><Icon name="check" />{use}</li>)}</ul></div>
     <div><h2>Resultados que medimos</h2><ul class="check-list">{data.results.map((result: string) => <li><Icon name="check" />{result}</li>)}</ul></div>
   </div></section>
-  <section class="section"><div class="shell"><h2>Tecnologías</h2><ul class:list={[cloud ? 'cloud-tech' : 'tags']}>
+  <section class="section"><div class="shell"><h2>Tecnologías</h2><ul class:list={[cloud ? 'service-tech' : 'tags']}>
     {data.tech.map((brand: string) => <li>{logoFor(brand) ? <img width="22" height="22" loading="lazy" src={logoFor(brand)} alt={'Logotipo de ' + brand} />
       : fallbackLogos[brand] && <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d={fallbackLogos[brand].path} /></svg>}{brand}</li>)}
   </ul></div></section>
@@ -58,13 +60,3 @@ function logoFor(brand: string) {
     </div>
   </div></section>
 </BaseLayout>}
-
-<style>
-  .cloud-breadcrumb { margin-bottom: clamp(1.25rem, 3vw, 2.5rem); font-size: .9rem; }
-  .cloud-breadcrumb ol { display: flex; flex-wrap: wrap; gap: .55rem; }
-  .cloud-breadcrumb li + li::before { content: '›' / ''; margin-inline-end: .55rem; }
-  .cloud-hero { display: grid; align-items: center; gap: clamp(1.4rem, 4vw, 4rem); }
-  .cloud-tech { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .8rem; margin-top: 1.4rem; }
-  .cloud-tech li { display: flex; gap: .6rem; align-items: center; background: white; border: 1px solid var(--color-line); border-radius: .75rem; padding: 1rem; font-family: var(--font-mono); }
-  @media (min-width: 850px) { .cloud-hero { grid-template-columns: 1.05fr .95fr; } }
-</style>

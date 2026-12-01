@@ -1,0 +1,182 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../Button.astro';
+import FAQ from '../FAQ.astro';
+import Icon from '../Icon.astro';
+import ServiceBreadcrumb from '../ServiceBreadcrumb.astro';
+import AIDemos from './AIDemos.astro';
+import site from '../../content/sitio.json';
+import { aiContactPath, aiTopics, aiWhatsAppMessage } from '../../content/ia-contacto';
+import { whatsappUrl } from '../../lib/whatsapp';
+
+const { data } = Astro.props as { data: CollectionEntry<'servicios'>['data'] };
+const whatsapp = whatsappUrl(aiWhatsAppMessage);
+const paths = [['Inicio', '/'], ['Servicios', '/#servicios'], [data.name, Astro.url.pathname]];
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service', name: data.name, description: data.description,
+      provider: { '@type': 'Organization', name: site.marca },
+      areaServed: { '@type': 'Place', name: 'Latinoamérica' },
+    },
+    { '@type': 'BreadcrumbList', itemListElement: paths.map(([name, path], index) => ({
+      '@type': 'ListItem', name, position: index + 1, item: new URL(path, Astro.site ?? Astro.url).href,
+    })) },
+    { '@type': 'FAQPage', mainEntity: data.faq.map(([name, text]) => ({
+      '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text },
+    })) },
+  ],
+};
+const guarantees = ['Revisión humana en lo importante', 'Respuestas con fuentes', '[Validar exclusión del entrenamiento de modelos públicos]'];
+const useIcons = ['table-2', 'message', 'workflow', 'message', 'timer'];
+const flow = ['Llega el documento o la consulta', 'La IA extrae, clasifica o responde', 'Una persona revisa los casos con dudas', 'Se registra en tu sistema'];
+const pilot = [
+  ['Semana 1', 'Diagnóstico y muestra de datos'],
+  ['Semanas 2–4', 'Prototipo y pruebas'],
+  ['Semanas 5–6', 'Medición y decisión'],
+];
+---
+<BaseLayout title={data.title} description={data.description} whatsappMessage={aiWhatsAppMessage}>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')}></script>
+  <section class="page-hero"><div class="shell">
+    <ServiceBreadcrumb name={data.name} />
+    <div class="service-hero">
+      <div>
+        <p class="eyebrow"><span></span>03 / automatizar · ia aplicada a operaciones</p>
+        <h1>{data.hero}</h1>
+        <p class="lead">{data.intro}</p>
+        <div class="actions">
+          <Button href={aiContactPath} arrow>{data.cta}</Button>
+          {whatsapp && <Button href={whatsapp} variant="outline">Escríbenos por WhatsApp</Button>}
+        </div>
+        <ul class="check-list ai-list">{guarantees.map(item => <li><Icon name="check" size={18}/>{item}</li>)}</ul>
+      </div>
+      <AIDemos kind="invoice" />
+    </div>
+  </div></section>
+
+  <section class="section white-section"><div class="shell">
+    <h2>¿Te pasa esto?</h2>
+    <ul class="grid-four">{data.symptoms.map((item, index) => <li class="problem-card"><Icon name={useIcons[index]} /><p>{item}</p></li>)}</ul>
+  </div></section>
+
+  <section class="section"><div class="shell">
+    <h2>Casos de uso</h2>
+    <ul class="grid-three">{data.uses.map((item, index) => <li class="problem-card">
+      <span class="icon-box"><Icon name={useIcons[index]} /></span><p>{item}</p>
+      {index === 0 && <p>[Validar formatos DIAN y CFDI e integración con el ERP.]</p>}
+      {index === 1 && <p>[Confirmar WhatsApp Business API y acceso al estado de pedidos.]</p>}
+    </li>)}</ul>
+    <div class="ai-callout">
+      <div><h3>¿Tienes un proceso repetitivo en mente?</h3><p>Te mostramos en 30 minutos si la IA tiene sentido para él.</p></div>
+      <Button href={aiContactPath} arrow>Solicitar diagnóstico gratuito</Button>
+    </div>
+  </div></section>
+
+  <section class="section white-section"><div class="shell">
+    <h2>Cómo funciona</h2>
+    <ol class="ai-flow">{flow.map((item, index) => <li class:list={['problem-card', index === 2 && 'ai-review']}>
+      <span class="icon-box"><Icon name={['table-2','sparkles','check','server'][index]} /></span>
+      <p>{item}</p>
+    </li>)}</ol>
+  </div></section>
+
+  <section class="section"><div class="shell">
+    <h2>Qué hacemos</h2>
+    <div class="grid-three">{data.work.map(([title, detail], index) => <article class="problem-card">
+      <h3>{title}</h3><p>{detail}</p>
+      <div class="ai-work-demo"><AIDemos kind={index === 0 ? 'invoice' : index === 1 ? 'chat' : 'forecast'} /></div>
+    </article>)}</div>
+  </div></section>
+
+  <section class="section white-section"><div class="shell service-hero">
+    <div>
+      <h2>Asistente por WhatsApp</h2>
+      <p class="lead">El asistente responde sobre un pedido y ofrece continuar con una persona.</p>
+    </div>
+    <AIDemos kind="whatsapp" />
+  </div></section>
+
+  <section class="section"><div class="shell service-hero">
+    <div>
+      <h2>Seguridad y confianza</h2>
+      <!-- PENDIENTE DE VALIDACIÓN TÉCNICA Y LEGAL -->
+      <ul class="check-list ai-list">
+        <li><Icon name="lock-keyhole" />[Validar procesamiento de datos en tu entorno cloud.]</li>
+        <li><Icon name="lock-keyhole" />[Validar exclusión del entrenamiento de modelos públicos con el proveedor.]</li>
+        <li><Icon name="check" />Los asistentes citan los documentos que respaldan sus respuestas.</li>
+        <li><Icon name="check" />Revisamos la Ley 1581 en Colombia, la LGPD en Brasil y la ley federal de protección de datos en México con tu asesor. [Pendiente de validación legal por país.]</li>
+      </ul>
+    </div>
+    <AIDemos kind="security" />
+  </div></section>
+
+  <section class="section white-section"><div class="shell">
+    <h2>Empieza con un piloto</h2>
+    <p class="lead">Piloto de [4–6] semanas sobre un solo proceso, con métricas acordadas antes de empezar. El calendario es orientativo.</p>
+    <ol class="grid-three">{pilot.map(([period, detail]) => <li class="problem-card"><strong>{period}</strong><p>{detail}</p></li>)}</ol>
+  </div></section>
+
+  <section class="section"><div class="shell">
+    <h2>Resultados que medimos</h2>
+    <div class="grid-three">{data.results.map(item => <article class="problem-card">
+      <h3>{item}</h3><dl class="ai-metrics"><div><dt>Antes</dt><dd>[cifra inicial]</dd></div><div><dt>Después</dt><dd>[cifra final]</dd></div></dl>
+    </article>)}</div>
+    <article class="problem-card ai-case">
+      <h3>Caso de éxito · [cliente autorizado o sector], [país]</h3>
+      <dl><div><dt>Reto</dt><dd>[reto real]</dd></div><div><dt>Solución</dt><dd>[solución implementada]</dd></div><div><dt>Resultado</dt><dd>[resultado comprobado]</dd></div></dl>
+    </article>
+  </div></section>
+
+  <section class="section white-section"><div class="shell">
+    <h2>Tecnologías</h2>
+    <p>Seleccionamos modelos de lenguaje de última generación según el proceso, los datos y el costo de operación.</p>
+    <ul class="service-tech">{[...data.tech, 'Azure OpenAI [confirmar]', 'Bases de datos vectoriales [confirmar]', 'n8n [confirmar]', 'WhatsApp Business API [confirmar]'].map(item => <li>{item}</li>)}</ul>
+  </div></section>
+
+  <section class="section"><div class="shell faq-grid">
+    <h2>Preguntas frecuentes</h2><FAQ items={data.faq} buttonAccordion />
+  </div></section>
+
+  <section class="section dark-section" id="consulta"><div class="shell">
+    <h2>{data.cta}</h2><p class="lead">Dedicamos 30 minutos a revisar el proceso y valorar un primer paso.</p>
+    <form class="ai-picker" action="/contacto/" method="get">
+      <input type="hidden" name="motivo" value="ia-aplicada-operaciones" />
+      <label for="ai-topic">¿Qué quieres automatizar?</label>
+      <div class="actions">
+        <select id="ai-topic" name="automatizacion" required>
+          <option value="">Selecciona una opción</option>
+          {aiTopics.map(([value, label]) => <option value={value}>{label}</option>)}
+        </select>
+        <Button type="submit" arrow>Solicitar diagnóstico gratuito</Button>
+      </div>
+    </form>
+    <p class="ai-hours">[Horario de atención y zona horaria]</p>
+    <div class="actions">
+      {whatsapp && <Button href={whatsapp} variant="outline">Escríbenos por WhatsApp</Button>}
+      <Button href="/#servicios" variant="text" arrow>Ver todos los servicios</Button>
+    </div>
+  </div></section>
+</BaseLayout>
+
+<style>
+  .ai-list, .ai-work-demo, .ai-case, .ai-hours { margin-top: 1rem; }
+  .ai-callout { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; background: var(--color-mint); padding: 1.2rem; border-radius: .85rem; margin-top: 1.2rem; }
+  .ai-flow { display: grid; gap: 1rem; margin-top: 1.3rem; }
+  .ai-flow li { position: relative; }
+  .ai-flow li + li::before { content: ''; position: absolute; left: 2rem; bottom: 100%; width: 2px; height: 1rem; background: #08736a; }
+  .ai-flow .ai-review { border-color: #9c460c; background: #fff4e2; }
+  .ai-flow .ai-review p { color: #613b16; }
+  .ai-metrics, .ai-case dl { display: flex; flex-wrap: wrap; gap: .75rem 1.3rem; margin-top: .7rem; }
+  dt { font-weight: 650; }
+  dd { color: var(--color-muted); }
+  .ai-picker label { display: block; font-weight: 650; }
+  .ai-picker .actions { margin-top: .5rem; }
+  .ai-picker select { min-height: 44px; max-width: 100%; border: 1px solid #96a9be; border-radius: .6rem; padding: .5rem .7rem; color: var(--color-ink); background: white; }
+  @media (min-width: 850px) {
+    .ai-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ai-flow li + li::before { left: auto; bottom: auto; top: 2rem; right: 100%; width: 1rem; height: 2px; }
+  }
+</style>
