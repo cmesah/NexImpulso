@@ -5,10 +5,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../Button.astro';
 import Icon from '../Icon.astro';
 import site from '../../content/sitio.json';
-import { procesos } from '../../content/procesos';
 
 type Service = CollectionEntry<'servicios'>;
-const { data, next } = Astro.props as { data: Service['data']; next?: Service };
+const { data } = Astro.props as { data: Service['data'] };
 const breadcrumbs = [
   ['Inicio', '/'],
   ['Servicios', '/#servicios'],
@@ -124,7 +123,7 @@ const tech = [
           </figure>
         </article>)}
       </div>
-      <div class="inline-cta"><h3>¿Te reconoces en alguno?</h3><Button href="#consulta" arrow>Revisamos tu proceso gratis</Button></div>
+      <div class="inline-cta"><h3>¿Te reconoces en alguno?</h3><Button href="/contacto/" arrow>Revisamos tu proceso gratis</Button></div>
     </div></section>
     <section class="section"><div class="shell">
       <h2>Qué recibes al terminar</h2>
@@ -159,17 +158,7 @@ const tech = [
     <section class="section dark-section" id="consulta"><div class="shell">
       <p class="modern-proof">En una entidad financiera, nuestro equipo lideró la digitalización de expedientes de crédito inmobiliario y redujo en aproximadamente un 50 % el tiempo de tramitación. <a href="/casos">Conoce el caso</a></p>
       <h2>{data.cta}</h2><p class="lead">En 30 minutos revisamos tu situación y valoramos contigo por dónde empezar.</p>
-      <form class="process-picker" action="/contacto/" method="get">
-        <label for="proceso-consulta">¿Qué proceso quieres mejorar?</label>
-        <div class="actions">
-          <select id="proceso-consulta" name="proceso" required>
-            <option value="">Selecciona un proceso</option>
-            {procesos.map(([value, label]) => <option value={value}>{label}</option>)}
-          </select>
-          <Button type="submit" arrow>Solicitar diagnóstico gratuito</Button>
-        </div>
-      </form>
-      {next && <Button variant="text" href={'/servicios/' + next.id} arrow>Siguiente paso · {next.data.name}</Button>}
+      <Button href="/contacto/" arrow>Solicitar diagnóstico gratuito</Button>
     </div></section>
   </div>
 </BaseLayout>
@@ -247,10 +236,6 @@ const tech = [
   .modern-faq button[aria-expanded="true"] svg { transform: rotate(45deg); }
   .modern-faq p { padding-bottom: 1rem; }
   .modern-proof { max-width: 66ch; margin-bottom: 1.5rem; padding: .9rem 1.1rem; border-left: 3px solid var(--color-turquoise); background: #17375e; color: white; }
-  .process-picker { margin-bottom: 1rem; }
-  .process-picker label { display: block; margin-bottom: .4rem; font-weight: 650; }
-  .process-picker .actions { margin-top: 0; }
-  .process-picker select { min-height: 44px; border: 1px solid #9abdb9; border-radius: .5rem; background: white; color: #0c1e43; padding: .55rem; }
   @media (min-width: 850px) { .modern-hero { grid-template-columns: 1.12fr .88fr; } }
   @media (prefers-reduced-motion: reduce) { .order-flow.flow-visible li { animation: none; } }
 </style>

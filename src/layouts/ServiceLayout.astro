@@ -18,7 +18,7 @@ function logoFor(brand: string) {
   return logos['../assets/logos/' + brand.toLowerCase().replaceAll(' ', '-') + '.svg'];
 }
 ---
-{service.id === 'modernizacion-procesos-sistemas' ? <Modernization {data} {next} /> :
+{service.id === 'modernizacion-procesos-sistemas' ? <Modernization {data} /> :
 <BaseLayout title={data.title} description={data.description}>
   <section class="page-hero"><div class="shell">
     {cloud && <nav class="cloud-breadcrumb" aria-label="Ruta de navegación">
@@ -28,7 +28,7 @@ function logoFor(brand: string) {
       <div>
         <p class="eyebrow"><span></span>{data.phase} · {data.name}</p>
         <h1>{data.hero}</h1><p class="lead">{data.intro}</p>
-        <Button href="#consulta" arrow>{data.cta}</Button>
+        <Button href="/contacto/" arrow>{data.cta}</Button>
       </div>
       {cloud && <CloudIllustration kind="overview" />}
     </div>
