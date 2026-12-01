@@ -6,7 +6,7 @@ import Icon from '../components/Icon.astro';
 import Button from '../components/Button.astro';
 import Modernization from '../components/sections/Modernization.astro';
 import CloudIllustration from '../components/sections/CloudIllustration.astro';
-import { cloudTopics } from '../content/procesos';
+import site from '../content/sitio.json';
 import FAQ from '../components/FAQ.astro';
 const { service } = Astro.props as { service: CollectionEntry<'servicios'> };
 const { data } = service;
@@ -53,17 +53,7 @@ function logoFor(brand: string) {
   <section class="section white-section"><div class="shell faq-grid"><h2>Preguntas frecuentes</h2><FAQ items={data.faq} buttonAccordion={cloud} /></div></section>
   <section class="section dark-section" id="consulta"><div class="shell">
     <h2>{data.cta}</h2><p class="lead">Dedicamos 30 minutos a entender tu situación y valorar contigo un primer paso.</p>
-    {cloud && <form class="cloud-diagnosis" action="/contacto/" method="get">
-      <label for="cloud-topic">¿Qué quieres mejorar?</label>
-      <div class="actions">
-        <select id="cloud-topic" name="infraestructura" required>
-          <option value="">Selecciona una opción</option>
-          {cloudTopics.map(([value, label]) => <option value={value}>{label}</option>)}
-        </select>
-        <Button type="submit" arrow>Solicitar diagnóstico gratuito</Button>
-      </div>
-    </form>}
-    <div class="actions">{!cloud && <Button href="/contacto" arrow>Solicitar diagnóstico gratuito</Button>}
+    <div class="actions"><Button href={cloud && site.email ? `mailto:${site.email}?subject=${encodeURIComponent('Solicitud de diagnóstico gratuito · Cloud Computing')}` : '/contacto'} arrow>Solicitar diagnóstico gratuito</Button>
       {next ? <Button variant="text" href={'/servicios/' + next.id} arrow>Siguiente paso · {next.data.name}</Button>
       : <Button variant="text" href="/#servicios" arrow>Ver todos los servicios</Button>}
     </div>
@@ -77,8 +67,5 @@ function logoFor(brand: string) {
   .cloud-hero { display: grid; align-items: center; gap: clamp(1.4rem, 4vw, 4rem); }
   .cloud-tech { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .8rem; margin-top: 1.4rem; }
   .cloud-tech li { display: flex; gap: .6rem; align-items: center; background: white; border: 1px solid var(--color-line); border-radius: .75rem; padding: 1rem; font-family: var(--font-mono); }
-  .cloud-diagnosis label { display: block; font-weight: 650; }
-  .cloud-diagnosis .actions { margin-top: .55rem; }
-  .cloud-diagnosis select { min-height: 44px; max-width: 100%; padding: .55rem; border-radius: .65rem; background: white; color: var(--color-ink); }
   @media (min-width: 850px) { .cloud-hero { grid-template-columns: 1.05fr .95fr; } }
 </style>

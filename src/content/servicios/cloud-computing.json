@@ -38,17 +38,48 @@
   "tech": [
     "AWS",
     "Microsoft Azure",
-    "Google Cloud (GCP)",
-    "Terraform"
+    "Google Cloud (GCP)"
   ],
   "faq": [
     [
-      "¿Necesitaré una parada?",
-      "Depende de la aplicación. Durante el plan determinamos si hace falta una ventana y cómo limitar su duración."
+      "¿Tendré que detener mi operación durante la migración?",
+      "En la mayoría de los casos no, o solo unos minutos. Migramos por fases, sincronizamos los datos antes del cambio final y elegimos contigo el horario de menor impacto. Siempre tenemos un plan para volver atrás si algo no sale como esperamos."
     ],
     [
-      "¿Cómo estimo la factura?",
-      "Modelamos el costo con el uso actual y planteamos alertas para revisar desviaciones."
+      "La nube se cobra en dólares. ¿Cómo evito que el tipo de cambio me afecte?",
+      "No podemos controlar el tipo de cambio, pero sí tu consumo. Ajustamos los recursos a lo que realmente necesitas, configuramos presupuestos y alertas en dólares y aplicamos planes de ahorro por uso comprometido. Así tu gasto es previsible y puedes planificarlo con tiempo."
+    ],
+    [
+      "¿Cuánto me costará la nube?",
+      "Antes de migrar estimamos el costo mensual a partir del uso real de tus sistemas. Recibes una proyección clara en dólares y, desde el primer día, alertas para que nunca haya sorpresas en la factura."
+    ],
+    [
+      "¿Es más barato que tener mis propios servidores?",
+      "Depende de cada caso. En la nube pagas solo lo que usas y te ahorras equipos, mantenimiento, renovaciones y problemas como los cortes de energía. Pero si está mal configurada puede salir cara. Por eso comparamos tu costo actual con el estimado antes de recomendarte nada."
+    ],
+    [
+      "¿Dónde quedarán guardados mis datos?",
+      "Podemos alojarlos en regiones de Latinoamérica, como las de México, Brasil o Chile, o en otras ubicaciones según tus necesidades. Te indicamos siempre dónde está cada dato y qué proveedores intervienen."
+    ],
+    [
+      "¿Cumple con la ley de protección de datos de mi país?",
+      "Sí. Diseñamos la solución teniendo en cuenta la normativa aplicable, como la Ley 1581 en Colombia, la LGPD en Brasil o la ley federal de protección de datos en México. Aplicamos cifrado, control de accesos y registro de actividad, y te recomendamos validar los aspectos legales con tu asesor jurídico."
+    ],
+    [
+      "¿Qué pasa si se cae el servicio o pierdo información?",
+      "Configuramos copias de seguridad automáticas en otra ubicación y acordamos contigo cuánto tiempo puede estar detenida cada aplicación y cuánta información como máximo podrías perder. Lo más importante: probamos las restauraciones de verdad y las dejamos documentadas."
+    ],
+    [
+      "¿Qué proveedor me conviene: AWS, Azure o Google Cloud?",
+      "Los tres son confiables. Si ya usas Microsoft 365, Azure suele integrarse mejor. AWS ofrece la mayor variedad de servicios y tiene varias regiones en la región. Te recomendamos el que mejor se adapte a tus herramientas, tu equipo y tu presupuesto, sin compromisos con ningún proveedor."
+    ],
+    [
+      "¿Facturan en dólares o en moneda local? ¿Trabajan con empresas de mi país?",
+      "Trabajamos de forma remota con empresas de toda Latinoamérica, con reuniones por videollamada y atención por WhatsApp en tu horario."
+    ],
+    [
+      "¿Quién administra la infraestructura después de la migración?",
+      "Tú decides. Podemos capacitar a tu equipo y entregarte toda la documentación, o encargarnos del mantenimiento, el monitoreo y las revisiones periódicas de costos y seguridad. Además, usamos infraestructura como código, así que tu entorno queda documentado y es fácil de replicar."
     ]
   ],
   "title": "Cloud Computing para pymes | Nexo Impulso",

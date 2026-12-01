@@ -1,7 +1,7 @@
 ---
 import Button from './Button.astro';
 import copy from '../content/contacto.json';
-import { cloudTopics, procesos } from '../content/procesos';
+import { procesos } from '../content/procesos';
 const { name = 'diagnostico', showProcess = false } = Astro.props;
 ---
 <form class="contact-form" name={name} method="POST" action="/gracias/" data-netlify="true" netlify-honeypot="bot-field">
@@ -18,14 +18,6 @@ const { name = 'diagnostico', showProcess = false } = Astro.props;
       {procesos.map(([value, label]) => <option value={value}>{label}</option>)}
     </select>
   </label>}
-  {showProcess && <div data-cloud-topic hidden>
-    <label>¿Qué quieres mejorar?
-      <select name="infraestructura" disabled>
-        <option value="">Selecciona una opción</option>
-        {cloudTopics.map(([value, label]) => <option value={value}>{label}</option>)}
-      </select>
-    </label>
-  </div>}
   <label>{copy.fields[3]} <textarea name="mensaje" rows="4" required maxlength="2500"></textarea></label>
   <div class="check-row">
     <p class="privacy-summary">{copy.privacySummary}</p>
@@ -37,21 +29,8 @@ const { name = 'diagnostico', showProcess = false } = Astro.props;
 
 <script>
   const select = document.querySelector<HTMLSelectElement>('[data-contact-process]');
-  const params = new URLSearchParams(location.search);
-  const process = params.get('proceso');
+  const process = new URLSearchParams(location.search).get('proceso');
   if (select && process && Array.from(select.options).some(option => option.value === process)) {
     select.value = process;
-  }
-  const topic = params.get('infraestructura');
-  const topicField = document.querySelector<HTMLElement>('[data-cloud-topic]');
-  const topicSelect = topicField?.querySelector('select');
-  if (topicField && topicSelect && topic && Array.from(topicSelect.options).some(option => option.value === topic)) {
-    topicSelect.value = topic;
-    topicSelect.disabled = false;
-    topicField.hidden = false;
-    if (select) {
-      select.disabled = true;
-      select.closest('label')?.setAttribute('hidden', '');
-    }
   }
 </script>

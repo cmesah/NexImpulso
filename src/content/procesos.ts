@@ -4,10 +4,3 @@ export const procesos = [
   ['facturacion', 'Facturación'],
   ['otro', 'Otro proceso'],
 ] as const;
-
-export const cloudTopics = [
-  ['migracion', 'Migrar servidores'],
-  ['costos', 'Reducir factura de nube'],
-  ['continuidad', 'Copias y continuidad'],
-  ['otro', 'Otro'],
-] as const;
