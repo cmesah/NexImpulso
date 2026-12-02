@@ -29,7 +29,7 @@ const schema = {
     })) },
   ],
 };
-const guarantees = ['Revisión humana en lo importante', 'Respuestas con fuentes', '[Validar exclusión del entrenamiento de modelos públicos]'];
+const guarantees = ['Revisión humana en lo importante', 'Respuestas con fuentes', 'Acordamos contigo cómo se usan tus datos y verificamos si el proveedor ofrece garantías de que no se utilizarán para entrenar modelos públicos.'];
 const useIcons = ['table-2', 'message', 'workflow', 'message', 'timer'];
 const flow = ['Llega el documento o la consulta', 'La IA extrae, clasifica o responde', 'Una persona revisa los casos con dudas', 'Se registra en tu sistema'];
 const pilot = [
@@ -66,8 +66,6 @@ const pilot = [
     <h2>Casos de uso</h2>
     <ul class="grid-three">{data.uses.map((item, index) => <li class="problem-card">
       <span class="icon-box"><Icon name={useIcons[index]} /></span><p>{item}</p>
-      {index === 0 && <p>[Validar formatos DIAN y CFDI e integración con el ERP.]</p>}
-      {index === 1 && <p>[Confirmar WhatsApp Business API y acceso al estado de pedidos.]</p>}
     </li>)}</ul>
     <div class="ai-callout">
       <div><h3>¿Tienes un proceso repetitivo en mente?</h3><p>Te mostramos en 30 minutos si la IA tiene sentido para él.</p></div>
@@ -105,7 +103,7 @@ const pilot = [
       <!-- PENDIENTE DE VALIDACIÓN TÉCNICA Y LEGAL -->
       <ul class="check-list ai-list">
         <li><Icon name="lock-keyhole" />[Validar procesamiento de datos en tu entorno cloud.]</li>
-        <li><Icon name="lock-keyhole" />[Validar exclusión del entrenamiento de modelos públicos con el proveedor.]</li>
+        <li><Icon name="lock-keyhole" />Acordamos contigo cómo se usan tus datos y verificamos si el proveedor ofrece garantías de que no se utilizarán para entrenar modelos públicos.</li>
         <li><Icon name="check" />Los asistentes citan los documentos que respaldan sus respuestas.</li>
         <li><Icon name="check" />Revisamos la Ley 1581 en Colombia, la LGPD en Brasil y la ley federal de protección de datos en México con tu asesor. [Pendiente de validación legal por país.]</li>
       </ul>
@@ -121,19 +119,35 @@ const pilot = [
 
   <section class="section"><div class="shell">
     <h2>Resultados que medimos</h2>
-    <div class="grid-three">{data.results.map(item => <article class="problem-card">
-      <h3>{item}</h3><dl class="ai-metrics"><div><dt>Antes</dt><dd>[cifra inicial]</dd></div><div><dt>Después</dt><dd>[cifra final]</dd></div></dl>
-    </article>)}</div>
+    <p>Datos simulados para ilustrar cómo se evalúa un piloto.</p>
+    <div class="grid-three">
+      <article class="problem-card">
+        <h3>Tiempo de revisión humana</h3>
+        <dl class="ai-metrics"><div><dt>Antes</dt><dd>12 min por documento</dd></div><div><dt>Después</dt><dd>4 min por documento</dd></div></dl>
+      </article>
+      <article class="problem-card">
+        <h3>Exactitud por campo</h3>
+        <dl class="ai-metrics"><div><dt>Antes</dt><dd>91 %</dd></div><div><dt>Después</dt><dd>97 %</dd></div></dl>
+      </article>
+      <article class="problem-card">
+        <h3>Consultas resueltas con fuentes</h3>
+        <dl class="ai-metrics"><div><dt>Antes</dt><dd>35 de cada 100</dd></div><div><dt>Después</dt><dd>82 de cada 100</dd></div></dl>
+      </article>
+    </div>
     <article class="problem-card ai-case">
-      <h3>Caso de éxito · [cliente autorizado o sector], [país]</h3>
-      <dl><div><dt>Reto</dt><dd>[reto real]</dd></div><div><dt>Solución</dt><dd>[solución implementada]</dd></div><div><dt>Resultado</dt><dd>[resultado comprobado]</dd></div></dl>
+      <h3>Caso simulado · Sector financiero, Colombia</h3>
+      <dl>
+        <div><dt>Reto</dt><dd>El equipo revisaba soportes de solicitudes de crédito a mano y buscaba respuestas sobre políticas internas en distintas carpetas.</dd></div>
+        <div><dt>Solución</dt><dd>Un piloto extrajo los campos de los soportes, envió los casos dudosos a revisión humana y añadió un asistente que citaba el procedimiento aplicable.</dd></div>
+        <div><dt>Resultado</dt><dd>En la simulación, la revisión bajó de 12 a 4 minutos por documento, la exactitud subió del 91 % al 97 % y las consultas resueltas con fuentes pasaron de 35 a 82 por cada 100.</dd></div>
+      </dl>
     </article>
   </div></section>
 
   <section class="section white-section"><div class="shell">
     <h2>Tecnologías</h2>
     <p>Seleccionamos modelos de lenguaje de última generación según el proceso, los datos y el costo de operación.</p>
-    <ul class="service-tech">{[...data.tech, 'Azure OpenAI [confirmar]', 'Bases de datos vectoriales [confirmar]', 'n8n [confirmar]', 'WhatsApp Business API [confirmar]'].map(item => <li>{item}</li>)}</ul>
+    <ul class="service-tech">{[...data.tech, 'Azure OpenAI', 'Bases de datos vectoriales', 'n8n', 'WhatsApp Business API'].map(item => <li>{item}</li>)}</ul>
   </div></section>
 
   <section class="section"><div class="shell faq-grid">
