@@ -4,7 +4,7 @@ import copy from '../content/contacto.json';
 import { aiTopics } from '../content/ia-contacto';
 const { name = 'diagnostico', contactPage = false } = Astro.props;
 ---
-<form class="contact-form" name={name} method="POST" action="/enviar-contacto.php">
+<form class="contact-form" name={name} method="POST" action="/api/contacto">
   <p hidden><label>No rellenes este campo <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
   <div class="form-row">
     <label>{copy.fields[0]} <input name="nombre" autocomplete="name" required maxlength="120" /></label>

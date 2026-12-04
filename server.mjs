@@ -1,3 +1,4 @@
+import { handleContact } from './contact-handler.mjs';
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
@@ -24,11 +25,6 @@ await stat(resolve(root, 'index.html'));
 
 const server = createServer(async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  if (req.method !== 'GET' && req.method !== 'HEAD') {
-    res.writeHead(405, { Allow: 'GET, HEAD' }).end();
-    return;
-  }
-
   let pathname;
   try {
     pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
@@ -37,9 +33,12 @@ const server = createServer(async (req, res) => {
     return;
   }
 
-  // PHP endpoints are executed by cPanel, never served as static source.
-  if (pathname.toLowerCase().endsWith('.php')) {
-    res.writeHead(404).end();
+  if (pathname === '/api/contacto') {
+    return handleContact(req, res);
+  }
+
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.writeHead(405, { Allow: 'GET, HEAD' }).end();
     return;
   }
 
