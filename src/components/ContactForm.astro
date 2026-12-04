@@ -1,10 +1,10 @@
 ---
+import Button from './Button.astro';
 import copy from '../content/contacto.json';
 import { aiTopics } from '../content/ia-contacto';
 const { name = 'diagnostico', contactPage = false } = Astro.props;
 ---
-<form class="contact-form" name={name} method="POST" action="/gracias/" data-netlify="true" netlify-honeypot="bot-field">
-  <input type="hidden" name="form-name" value={name} />
+<form class="contact-form" name={name} method="POST" action="/enviar-contacto.php">
   <p hidden><label>No rellenes este campo <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
   <div class="form-row">
     <label>{copy.fields[0]} <input name="nombre" autocomplete="name" required maxlength="120" /></label>
@@ -29,6 +29,7 @@ const { name = 'diagnostico', contactPage = false } = Astro.props;
     <label><input name="privacidad" type="checkbox" value="confirmada" required /> <span>{copy.privacy}</span></label>
     <a href="/privacidad">Política de privacidad</a>
   </div>
+  <Button type="submit" arrow>Enviar mensaje</Button>
 </form>
 
 <script>

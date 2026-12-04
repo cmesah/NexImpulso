@@ -22,7 +22,7 @@ Cuando solicitas una propuesta o un diagnóstico como posible parte de un contra
 
 ## Quién puede acceder y transferencias internacionales
 
-Pueden acceder a los datos las personas autorizadas de Nexo Impulso y los proveedores que prestan servicios de alojamiento, gestión de formularios o correo electrónico, en la medida necesaria para prestar su servicio. También pueden comunicarse a las autoridades competentes cuando exista una obligación legal.
+Pueden acceder a los datos las personas autorizadas de Nexo Impulso y los proveedores que prestan servicios de alojamiento, gestión de formularios o correo electrónico, en la medida necesaria para prestar su servicio. Usamos Resend para enviar al buzón de contacto los mensajes que recibimos desde el formulario. Los datos también pueden comunicarse a las autoridades competentes cuando exista una obligación legal.
 
 Si un proveedor trata los datos fuera del Espacio Económico Europeo, la transferencia solo podrá realizarse con un mecanismo válido conforme al RGPD, como una decisión de adecuación o garantías apropiadas. Puedes escribirnos para solicitar información sobre los destinatarios y, cuando proceda, sobre las garantías aplicables y cómo obtener una copia.
 

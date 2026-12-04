@@ -37,6 +37,12 @@ const server = createServer(async (req, res) => {
     return;
   }
 
+  // PHP endpoints are executed by cPanel, never served as static source.
+  if (pathname.toLowerCase().endsWith('.php')) {
+    res.writeHead(404).end();
+    return;
+  }
+
   let file = resolve(root, '.' + pathname);
   if (file !== root && !file.startsWith(root + sep)) {
     res.writeHead(404).end();
